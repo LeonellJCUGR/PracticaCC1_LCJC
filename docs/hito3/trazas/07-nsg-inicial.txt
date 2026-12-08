@@ -1,0 +1,5 @@
+﻿Name                    ResourceGroup      Priority    SourcePortRanges    SourceAddressPrefixes    SourceASG    Access    Protocol    Direction    DestinationPortRanges    DestinationAddressPrefixes    DestinationASG
+----------------------  -----------------  ----------  ------------------  -----------------------  -----------  --------  ----------  -----------  -----------------------  ----------------------------  ----------------
+Deny-All-Inbound        rg-rutaticket-lab  4000        *                   *                        None         Deny      *           Inbound      *                        *                             None
+Allow-SQL-From-Apps     rg-rutaticket-lab  100         *                   10.20.0.0/23             None         Allow     Tcp         Inbound      1433                     10.20.2.0/27                  None
+Deny-Internet-Outbound  rg-rutaticket-lab  4000        *                   *                        None         Deny      *           Outbound     *                        Internet                      None

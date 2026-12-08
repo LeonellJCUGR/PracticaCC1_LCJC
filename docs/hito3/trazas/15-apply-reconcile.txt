@@ -1,0 +1,22 @@
+﻿Acquiring state lock. This may take a few moments...
+module.network.azurerm_network_security_group.this["data"]: Modifying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-data]
+module.network.azurerm_network_security_group.this["data"]: Modifications complete after 4s [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-data]
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+booking_url = "https://ca-rutaticket-lab-booking.thankfulwater-503741cb.francecentral.azurecontainerapps.io"
+catalog_url = "https://ca-rutaticket-lab-catalog.thankfulwater-503741cb.francecentral.azurecontainerapps.io"
+nsg_names = {
+  "apps" = "nsg-rutaticket-lab-apps"
+  "data" = "nsg-rutaticket-lab-data"
+}
+resource_group_name = "rg-rutaticket-lab"
+sql_server_fqdn = "sql-rutaticket-lab-800kk.database.windows.net"
+subnet_ids = {
+  "apps" = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps"
+  "data" = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data"
+}
+vnet_id = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab"

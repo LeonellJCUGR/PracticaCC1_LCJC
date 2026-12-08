@@ -1,0 +1,59 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "azurerm_resource_group.main" [label="azurerm_resource_group.main"];
+  "random_string.suffix" [label="random_string.suffix"];
+  subgraph "cluster_module.compute" {
+    label = "module.compute"
+    fontname = "sans-serif"
+    "module.compute.azurerm_container_app.booking" [label="azurerm_container_app.booking"];
+    "module.compute.azurerm_container_app.catalog" [label="azurerm_container_app.catalog"];
+    "module.compute.azurerm_container_app_environment.this" [label="azurerm_container_app_environment.this"];
+    "module.compute.azurerm_log_analytics_workspace.this" [label="azurerm_log_analytics_workspace.this"];
+  }
+  subgraph "cluster_module.database" {
+    label = "module.database"
+    fontname = "sans-serif"
+    "module.database.azurerm_mssql_database.this" [label="azurerm_mssql_database.this"];
+    "module.database.azurerm_mssql_server.this" [label="azurerm_mssql_server.this"];
+    "module.database.azurerm_private_dns_zone.sql" [label="azurerm_private_dns_zone.sql"];
+    "module.database.azurerm_private_dns_zone_virtual_network_link.sql" [label="azurerm_private_dns_zone_virtual_network_link.sql"];
+    "module.database.azurerm_private_endpoint.sql" [label="azurerm_private_endpoint.sql"];
+  }
+  subgraph "cluster_module.network" {
+    label = "module.network"
+    fontname = "sans-serif"
+    "module.network.azurerm_network_security_group.this" [label="azurerm_network_security_group.this"];
+    "module.network.azurerm_route_table.this" [label="azurerm_route_table.this"];
+    "module.network.azurerm_subnet.this" [label="azurerm_subnet.this"];
+    "module.network.azurerm_subnet_network_security_group_association.this" [label="azurerm_subnet_network_security_group_association.this"];
+    "module.network.azurerm_subnet_route_table_association.this" [label="azurerm_subnet_route_table_association.this"];
+    "module.network.azurerm_virtual_network.this" [label="azurerm_virtual_network.this"];
+  }
+  "module.compute.azurerm_container_app.booking" -> "module.compute.azurerm_container_app.catalog";
+  "module.compute.azurerm_container_app.catalog" -> "module.compute.azurerm_container_app_environment.this";
+  "module.compute.azurerm_container_app.catalog" -> "module.database.azurerm_private_dns_zone_virtual_network_link.sql";
+  "module.compute.azurerm_container_app.catalog" -> "module.database.azurerm_private_endpoint.sql";
+  "module.compute.azurerm_container_app_environment.this" -> "module.compute.azurerm_log_analytics_workspace.this";
+  "module.compute.azurerm_container_app_environment.this" -> "module.network.azurerm_subnet_network_security_group_association.this";
+  "module.compute.azurerm_container_app_environment.this" -> "module.network.azurerm_subnet_route_table_association.this";
+  "module.compute.azurerm_log_analytics_workspace.this" -> "azurerm_resource_group.main";
+  "module.database.azurerm_mssql_database.this" -> "module.database.azurerm_mssql_server.this";
+  "module.database.azurerm_mssql_server.this" -> "azurerm_resource_group.main";
+  "module.database.azurerm_mssql_server.this" -> "random_string.suffix";
+  "module.database.azurerm_private_dns_zone.sql" -> "azurerm_resource_group.main";
+  "module.database.azurerm_private_dns_zone_virtual_network_link.sql" -> "module.database.azurerm_private_dns_zone.sql";
+  "module.database.azurerm_private_dns_zone_virtual_network_link.sql" -> "module.network.azurerm_virtual_network.this";
+  "module.database.azurerm_private_endpoint.sql" -> "module.database.azurerm_mssql_server.this";
+  "module.database.azurerm_private_endpoint.sql" -> "module.database.azurerm_private_dns_zone.sql";
+  "module.database.azurerm_private_endpoint.sql" -> "module.network.azurerm_subnet_network_security_group_association.this";
+  "module.database.azurerm_private_endpoint.sql" -> "module.network.azurerm_subnet_route_table_association.this";
+  "module.network.azurerm_network_security_group.this" -> "azurerm_resource_group.main";
+  "module.network.azurerm_route_table.this" -> "azurerm_resource_group.main";
+  "module.network.azurerm_subnet.this" -> "module.network.azurerm_virtual_network.this";
+  "module.network.azurerm_subnet_network_security_group_association.this" -> "module.network.azurerm_network_security_group.this";
+  "module.network.azurerm_subnet_network_security_group_association.this" -> "module.network.azurerm_subnet.this";
+  "module.network.azurerm_subnet_route_table_association.this" -> "module.network.azurerm_route_table.this";
+  "module.network.azurerm_subnet_route_table_association.this" -> "module.network.azurerm_subnet.this";
+  "module.network.azurerm_virtual_network.this" -> "azurerm_resource_group.main";
+}
