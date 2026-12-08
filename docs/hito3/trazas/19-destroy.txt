@@ -1,0 +1,1557 @@
+﻿Acquiring state lock. This may take a few moments...
+random_string.suffix: Refreshing state... [id=800kk]
+azurerm_resource_group.main: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab]
+module.network.azurerm_route_table.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-data]
+module.database.azurerm_mssql_server.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk]
+module.compute.azurerm_log_analytics_workspace.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.OperationalInsights/workspaces/log-rutaticket-lab]
+module.network.azurerm_route_table.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-apps]
+module.database.azurerm_private_dns_zone.sql: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net]
+module.network.azurerm_virtual_network.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab]
+module.network.azurerm_network_security_group.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-data]
+module.network.azurerm_network_security_group.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-apps]
+module.network.azurerm_subnet.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.network.azurerm_subnet.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net/virtualNetworkLinks/link-rutaticket-lab-sql]
+module.network.azurerm_subnet_route_table_association.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.network.azurerm_subnet_network_security_group_association.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.network.azurerm_subnet_route_table_association.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.network.azurerm_subnet_network_security_group_association.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.compute.azurerm_container_app_environment.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/managedEnvironments/cae-rutaticket-lab]
+module.database.azurerm_private_endpoint.sql: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateEndpoints/pe-rutaticket-lab-sql]
+module.database.azurerm_mssql_database.this["catalog_db"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk/databases/catalog_db]
+module.database.azurerm_mssql_database.this["booking_db"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk/databases/booking_db]
+module.compute.azurerm_container_app.catalog: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-catalog]
+module.compute.azurerm_container_app.booking: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-booking]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # azurerm_resource_group.main will be destroyed
+  - resource "azurerm_resource_group" "main" {
+      - id         = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab" -> null
+      - location   = "francecentral" -> null
+      - name       = "rg-rutaticket-lab" -> null
+      - tags       = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # random_string.suffix will be destroyed
+  - resource "random_string" "suffix" {
+      - id          = "800kk" -> null
+      - length      = 5 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = "800kk" -> null
+      - special     = false -> null
+      - upper       = false -> null
+    }
+
+  # module.compute.azurerm_container_app.booking will be destroyed
+  - resource "azurerm_container_app" "booking" {
+      - container_app_environment_id  = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/managedEnvironments/cae-rutaticket-lab" -> null
+      - custom_domain_verification_id = (sensitive value) -> null
+      - id                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-booking" -> null
+      - latest_revision_fqdn          = "ca-rutaticket-lab-booking--a4tp7f7.thankfulwater-503741cb.francecentral.azurecontainerapps.io" -> null
+      - latest_revision_name          = "ca-rutaticket-lab-booking--a4tp7f7" -> null
+      - location                      = "francecentral" -> null
+      - max_inactive_revisions        = 0 -> null
+      - name                          = "ca-rutaticket-lab-booking" -> null
+      - outbound_ip_addresses         = [
+          - "20.74.16.183",
+          - "20.74.94.128",
+          - "20.74.94.150",
+          - "20.74.93.40",
+          - "98.66.249.192",
+          - "98.66.250.10",
+          - "98.66.248.181",
+          - "98.66.249.135",
+          - "98.66.248.214",
+          - "98.66.250.141",
+          - "20.19.239.83",
+          - "172.189.12.75",
+          - "172.189.174.219",
+          - "4.178.216.19",
+          - "172.189.173.164",
+          - "4.178.14.102",
+          - "20.216.214.144",
+          - "20.19.159.158",
+          - "20.216.214.132",
+          - "172.189.28.145",
+          - "40.66.62.27",
+          - "4.251.149.121",
+          - "20.19.159.161",
+          - "4.176.16.39",
+          - "172.189.105.120",
+          - "40.66.63.35",
+          - "4.233.27.154",
+          - "4.176.16.32",
+          - "4.233.27.155",
+          - "172.189.165.195",
+          - "172.189.15.42",
+          - "4.233.27.160",
+          - "20.19.232.87",
+          - "172.189.15.26",
+          - "172.189.28.153",
+          - "172.189.14.215",
+          - "4.251.149.128",
+          - "172.189.158.145",
+          - "172.189.107.176",
+          - "4.176.46.125",
+          - "172.189.28.148",
+          - "4.176.16.37",
+          - "4.176.16.44",
+          - "4.176.46.141",
+          - "20.216.214.197",
+          - "172.189.28.156",
+          - "172.189.14.226",
+          - "4.251.149.135",
+          - "20.19.236.225",
+          - "172.189.14.230",
+          - "4.178.14.133",
+          - "20.19.159.180",
+          - "4.176.46.129",
+          - "172.189.107.188",
+          - "20.216.221.212",
+          - "4.233.27.166",
+          - "4.176.46.151",
+          - "20.216.214.182",
+          - "4.251.201.207",
+          - "20.216.214.169",
+          - "20.216.221.231",
+          - "4.251.201.192",
+          - "172.189.14.240",
+          - "4.176.46.122",
+          - "4.178.14.148",
+          - "4.176.46.177",
+          - "4.176.46.173",
+          - "4.251.149.136",
+          - "4.233.27.161",
+          - "172.189.107.190",
+          - "172.189.165.198",
+          - "172.189.28.167",
+          - "172.189.28.164",
+          - "20.19.159.183",
+          - "20.216.221.229",
+          - "4.178.14.135",
+          - "20.19.232.86",
+          - "20.216.221.203",
+          - "20.216.214.158",
+          - "20.216.221.205",
+          - "20.40.148.255",
+          - "4.211.69.69",
+          - "4.251.202.168",
+          - "4.251.186.182",
+          - "4.178.14.42",
+          - "4.251.138.82",
+          - "172.189.13.56",
+          - "4.211.69.75",
+          - "172.189.46.179",
+          - "20.216.196.172",
+          - "20.216.214.129",
+          - "4.251.201.171",
+          - "51.103.5.3",
+          - "20.199.32.9",
+          - "172.189.158.203",
+          - "51.11.233.150",
+          - "172.189.14.180",
+          - "172.189.27.233",
+          - "20.74.47.218",
+          - "172.189.28.133",
+          - "20.216.216.188",
+          - "20.216.216.219",
+          - "20.216.217.5",
+          - "20.216.216.182",
+          - "98.66.242.126",
+          - "98.66.242.144",
+          - "98.66.242.209",
+          - "98.66.242.230",
+          - "98.66.242.239",
+          - "98.66.242.232",
+          - "172.189.12.72",
+          - "20.19.223.96",
+          - "20.19.220.136",
+          - "20.19.221.135",
+          - "4.233.16.221",
+          - "4.176.46.82",
+          - "4.251.201.180",
+          - "20.74.96.18",
+          - "172.189.14.188",
+          - "20.19.207.214",
+          - "4.251.149.8",
+          - "4.233.27.143",
+          - "20.216.221.100",
+          - "20.19.207.234",
+          - "4.233.27.148",
+          - "20.19.207.210",
+          - "4.233.28.23",
+          - "20.216.221.171",
+          - "172.189.28.136",
+          - "4.233.27.142",
+          - "20.216.221.185",
+          - "20.216.221.177",
+          - "4.178.14.70",
+          - "172.189.159.19",
+          - "20.19.159.153",
+          - "4.178.14.41",
+          - "172.189.107.169",
+          - "20.19.159.143",
+          - "4.176.46.112",
+          - "172.189.107.149",
+          - "172.189.165.187",
+          - "4.176.16.0",
+          - "172.189.165.182",
+          - "4.176.16.27",
+          - "4.251.149.91",
+          - "4.176.16.14",
+          - "172.189.158.226",
+          - "4.178.13.255",
+          - "4.178.14.18",
+          - "4.178.14.63",
+          - "4.178.14.36",
+          - "172.189.14.208",
+          - "172.189.158.239",
+          - "20.19.159.41",
+          - "20.216.221.200",
+          - "4.176.16.21",
+          - "20.19.207.222",
+          - "4.233.27.244",
+          - "172.189.158.230",
+          - "4.176.46.94",
+          - "4.251.149.99",
+          - "4.251.149.50",
+          - "4.251.149.109",
+          - "4.251.201.186",
+          - "172.189.107.139",
+          - "20.216.214.131",
+          - "172.189.28.140",
+          - "172.189.14.205",
+          - "20.19.159.140",
+          - "172.189.28.143",
+          - "172.189.28.135",
+          - "20.19.159.136",
+          - "172.189.158.223",
+          - "40.66.60.105",
+          - "4.233.26.37",
+          - "4.178.14.2",
+          - "20.216.221.164",
+          - "172.189.105.174",
+          - "4.233.27.134",
+          - "20.216.219.52",
+          - "40.66.58.210",
+        ] -> null
+      - resource_group_name           = "rg-rutaticket-lab" -> null
+      - revision_mode                 = "Single" -> null
+      - tags                          = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+      - workload_profile_name         = "Consumption" -> null
+
+      - ingress {
+          - allow_insecure_connections = false -> null
+          - custom_domain              = [] -> null
+          - exposed_port               = 0 -> null
+          - external_enabled           = true -> null
+          - fqdn                       = "ca-rutaticket-lab-booking.thankfulwater-503741cb.francecentral.azurecontainerapps.io" -> null
+          - target_port                = 8000 -> null
+          - transport                  = "auto" -> null
+            # (1 unchanged attribute hidden)
+
+          - traffic_weight {
+              - latest_revision = true -> null
+              - percentage      = 100 -> null
+                # (2 unchanged attributes hidden)
+            }
+        }
+
+      - secret {
+          # At least one attribute in this block is (or was) sensitive,
+          # so its contents will not be displayed.
+        }
+
+      - template {
+          - cooldown_period_in_seconds       = 300 -> null
+          - max_replicas                     = 2 -> null
+          - min_replicas                     = 0 -> null
+          - polling_interval_in_seconds      = 30 -> null
+          - termination_grace_period_seconds = 0 -> null
+            # (1 unchanged attribute hidden)
+
+          - container {
+              - args              = [] -> null
+              - command           = [] -> null
+              - cpu               = 0.25 -> null
+              - ephemeral_storage = "1Gi" -> null
+              - image             = "ghcr.io/leonelljcugr/rutaticket-booking-service:sha-9fc3ad4" -> null
+              - memory            = "0.5Gi" -> null
+              - name              = "booking-service" -> null
+
+              - env {
+                  - name        = "DATABASE_URL" -> null
+                  - secret_name = "database-url" -> null
+                    # (1 unchanged attribute hidden)
+                }
+              - env {
+                  - name        = "CATALOG_SERVICE_URL" -> null
+                  - value       = "https://ca-rutaticket-lab-catalog.thankfulwater-503741cb.francecentral.azurecontainerapps.io" -> null
+                    # (1 unchanged attribute hidden)
+                }
+              - env {
+                  - name        = "CATALOG_TIMEOUT_SECONDS" -> null
+                  - value       = "30" -> null
+                    # (1 unchanged attribute hidden)
+                }
+              - env {
+                  - name        = "APP_TIMEZONE" -> null
+                  - value       = "Europe/Madrid" -> null
+                    # (1 unchanged attribute hidden)
+                }
+              - env {
+                  - name        = "LOG_LEVEL" -> null
+                  - value       = "INFO" -> null
+                    # (1 unchanged attribute hidden)
+                }
+
+              - liveness_probe {
+                  - failure_count_threshold          = 3 -> null
+                  - initial_delay                    = 1 -> null
+                  - interval_seconds                 = 10 -> null
+                  - path                             = "/health" -> null
+                  - port                             = 8000 -> null
+                  - termination_grace_period_seconds = 0 -> null
+                  - timeout                          = 1 -> null
+                  - transport                        = "HTTP" -> null
+                    # (1 unchanged attribute hidden)
+                }
+
+              - readiness_probe {
+                  - failure_count_threshold = 3 -> null
+                  - initial_delay           = 0 -> null
+                  - interval_seconds        = 10 -> null
+                  - path                    = "/health/ready" -> null
+                  - port                    = 8000 -> null
+                  - success_count_threshold = 3 -> null
+                  - timeout                 = 1 -> null
+                  - transport               = "HTTP" -> null
+                    # (1 unchanged attribute hidden)
+                }
+
+              - startup_probe {
+                  - failure_count_threshold          = 30 -> null
+                  - initial_delay                    = 0 -> null
+                  - interval_seconds                 = 10 -> null
+                  - path                             = "/health" -> null
+                  - port                             = 8000 -> null
+                  - termination_grace_period_seconds = 0 -> null
+                  - timeout                          = 1 -> null
+                  - transport                        = "HTTP" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+
+          - http_scale_rule {
+              - concurrent_requests = "20" -> null
+              - name                = "http-concurrency" -> null
+            }
+        }
+    }
+
+  # module.compute.azurerm_container_app.catalog will be destroyed
+  - resource "azurerm_container_app" "catalog" {
+      - container_app_environment_id  = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/managedEnvironments/cae-rutaticket-lab" -> null
+      - custom_domain_verification_id = (sensitive value) -> null
+      - id                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-catalog" -> null
+      - latest_revision_fqdn          = "ca-rutaticket-lab-catalog--txrseax.thankfulwater-503741cb.francecentral.azurecontainerapps.io" -> null
+      - latest_revision_name          = "ca-rutaticket-lab-catalog--txrseax" -> null
+      - location                      = "francecentral" -> null
+      - max_inactive_revisions        = 0 -> null
+      - name                          = "ca-rutaticket-lab-catalog" -> null
+      - outbound_ip_addresses         = [
+          - "20.74.16.183",
+          - "20.74.94.128",
+          - "20.74.94.150",
+          - "20.74.93.40",
+          - "98.66.249.192",
+          - "98.66.250.10",
+          - "98.66.248.181",
+          - "98.66.249.135",
+          - "98.66.248.214",
+          - "98.66.250.141",
+          - "20.19.239.83",
+          - "172.189.12.75",
+          - "172.189.174.219",
+          - "4.178.216.19",
+          - "172.189.173.164",
+          - "4.178.14.102",
+          - "20.216.214.144",
+          - "20.19.159.158",
+          - "20.216.214.132",
+          - "172.189.28.145",
+          - "40.66.62.27",
+          - "4.251.149.121",
+          - "20.19.159.161",
+          - "4.176.16.39",
+          - "172.189.105.120",
+          - "40.66.63.35",
+          - "4.233.27.154",
+          - "4.176.16.32",
+          - "4.233.27.155",
+          - "172.189.165.195",
+          - "172.189.15.42",
+          - "4.233.27.160",
+          - "20.19.232.87",
+          - "172.189.15.26",
+          - "172.189.28.153",
+          - "172.189.14.215",
+          - "4.251.149.128",
+          - "172.189.158.145",
+          - "172.189.107.176",
+          - "4.176.46.125",
+          - "172.189.28.148",
+          - "4.176.16.37",
+          - "4.176.16.44",
+          - "4.176.46.141",
+          - "20.216.214.197",
+          - "172.189.28.156",
+          - "172.189.14.226",
+          - "4.251.149.135",
+          - "20.19.236.225",
+          - "172.189.14.230",
+          - "4.178.14.133",
+          - "20.19.159.180",
+          - "4.176.46.129",
+          - "172.189.107.188",
+          - "20.216.221.212",
+          - "4.233.27.166",
+          - "4.176.46.151",
+          - "20.216.214.182",
+          - "4.251.201.207",
+          - "20.216.214.169",
+          - "20.216.221.231",
+          - "4.251.201.192",
+          - "172.189.14.240",
+          - "4.176.46.122",
+          - "4.178.14.148",
+          - "4.176.46.177",
+          - "4.176.46.173",
+          - "4.251.149.136",
+          - "4.233.27.161",
+          - "172.189.107.190",
+          - "172.189.165.198",
+          - "172.189.28.167",
+          - "172.189.28.164",
+          - "20.19.159.183",
+          - "20.216.221.229",
+          - "4.178.14.135",
+          - "20.19.232.86",
+          - "20.216.221.203",
+          - "20.216.214.158",
+          - "20.216.221.205",
+          - "20.40.148.255",
+          - "4.211.69.69",
+          - "4.251.202.168",
+          - "4.251.186.182",
+          - "4.178.14.42",
+          - "4.251.138.82",
+          - "172.189.13.56",
+          - "4.211.69.75",
+          - "172.189.46.179",
+          - "20.216.196.172",
+          - "20.216.214.129",
+          - "4.251.201.171",
+          - "51.103.5.3",
+          - "20.199.32.9",
+          - "172.189.158.203",
+          - "51.11.233.150",
+          - "172.189.14.180",
+          - "172.189.27.233",
+          - "20.74.47.218",
+          - "172.189.28.133",
+          - "20.216.216.188",
+          - "20.216.216.219",
+          - "20.216.217.5",
+          - "20.216.216.182",
+          - "98.66.242.126",
+          - "98.66.242.144",
+          - "98.66.242.209",
+          - "98.66.242.230",
+          - "98.66.242.239",
+          - "98.66.242.232",
+          - "172.189.12.72",
+          - "20.19.223.96",
+          - "20.19.220.136",
+          - "20.19.221.135",
+          - "4.233.16.221",
+          - "4.176.46.82",
+          - "4.251.201.180",
+          - "20.74.96.18",
+          - "172.189.14.188",
+          - "20.19.207.214",
+          - "4.251.149.8",
+          - "4.233.27.143",
+          - "20.216.221.100",
+          - "20.19.207.234",
+          - "4.233.27.148",
+          - "20.19.207.210",
+          - "4.233.28.23",
+          - "20.216.221.171",
+          - "172.189.28.136",
+          - "4.233.27.142",
+          - "20.216.221.185",
+          - "20.216.221.177",
+          - "4.178.14.70",
+          - "172.189.159.19",
+          - "20.19.159.153",
+          - "4.178.14.41",
+          - "172.189.107.169",
+          - "20.19.159.143",
+          - "4.176.46.112",
+          - "172.189.107.149",
+          - "172.189.165.187",
+          - "4.176.16.0",
+          - "172.189.165.182",
+          - "4.176.16.27",
+          - "4.251.149.91",
+          - "4.176.16.14",
+          - "172.189.158.226",
+          - "4.178.13.255",
+          - "4.178.14.18",
+          - "4.178.14.63",
+          - "4.178.14.36",
+          - "172.189.14.208",
+          - "172.189.158.239",
+          - "20.19.159.41",
+          - "20.216.221.200",
+          - "4.176.16.21",
+          - "20.19.207.222",
+          - "4.233.27.244",
+          - "172.189.158.230",
+          - "4.176.46.94",
+          - "4.251.149.99",
+          - "4.251.149.50",
+          - "4.251.149.109",
+          - "4.251.201.186",
+          - "172.189.107.139",
+          - "20.216.214.131",
+          - "172.189.28.140",
+          - "172.189.14.205",
+          - "20.19.159.140",
+          - "172.189.28.143",
+          - "172.189.28.135",
+          - "20.19.159.136",
+          - "172.189.158.223",
+          - "40.66.60.105",
+          - "4.233.26.37",
+          - "4.178.14.2",
+          - "20.216.221.164",
+          - "172.189.105.174",
+          - "4.233.27.134",
+          - "20.216.219.52",
+          - "40.66.58.210",
+        ] -> null
+      - resource_group_name           = "rg-rutaticket-lab" -> null
+      - revision_mode                 = "Single" -> null
+      - tags                          = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+      - workload_profile_name         = "Consumption" -> null
+
+      - ingress {
+          - allow_insecure_connections = false -> null
+          - custom_domain              = [] -> null
+          - exposed_port               = 0 -> null
+          - external_enabled           = true -> null
+          - fqdn                       = "ca-rutaticket-lab-catalog.thankfulwater-503741cb.francecentral.azurecontainerapps.io" -> null
+          - target_port                = 8000 -> null
+          - transport                  = "auto" -> null
+            # (1 unchanged attribute hidden)
+
+          - traffic_weight {
+              - latest_revision = true -> null
+              - percentage      = 100 -> null
+                # (2 unchanged attributes hidden)
+            }
+        }
+
+      - secret {
+          # At least one attribute in this block is (or was) sensitive,
+          # so its contents will not be displayed.
+        }
+
+      - template {
+          - cooldown_period_in_seconds       = 300 -> null
+          - max_replicas                     = 2 -> null
+          - min_replicas                     = 0 -> null
+          - polling_interval_in_seconds      = 30 -> null
+          - termination_grace_period_seconds = 0 -> null
+            # (1 unchanged attribute hidden)
+
+          - container {
+              - args              = [] -> null
+              - command           = [] -> null
+              - cpu               = 0.25 -> null
+              - ephemeral_storage = "1Gi" -> null
+              - image             = "ghcr.io/leonelljcugr/rutaticket-catalog-service:sha-9fc3ad4" -> null
+              - memory            = "0.5Gi" -> null
+              - name              = "catalog-service" -> null
+
+              - env {
+                  - name        = "DATABASE_URL" -> null
+                  - secret_name = "database-url" -> null
+                    # (1 unchanged attribute hidden)
+                }
+              - env {
+                  - name        = "LOG_LEVEL" -> null
+                  - value       = "INFO" -> null
+                    # (1 unchanged attribute hidden)
+                }
+
+              - liveness_probe {
+                  - failure_count_threshold          = 3 -> null
+                  - initial_delay                    = 1 -> null
+                  - interval_seconds                 = 10 -> null
+                  - path                             = "/health" -> null
+                  - port                             = 8000 -> null
+                  - termination_grace_period_seconds = 0 -> null
+                  - timeout                          = 1 -> null
+                  - transport                        = "HTTP" -> null
+                    # (1 unchanged attribute hidden)
+                }
+
+              - readiness_probe {
+                  - failure_count_threshold = 3 -> null
+                  - initial_delay           = 0 -> null
+                  - interval_seconds        = 10 -> null
+                  - path                    = "/health/ready" -> null
+                  - port                    = 8000 -> null
+                  - success_count_threshold = 3 -> null
+                  - timeout                 = 1 -> null
+                  - transport               = "HTTP" -> null
+                    # (1 unchanged attribute hidden)
+                }
+
+              - startup_probe {
+                  - failure_count_threshold          = 30 -> null
+                  - initial_delay                    = 0 -> null
+                  - interval_seconds                 = 10 -> null
+                  - path                             = "/health" -> null
+                  - port                             = 8000 -> null
+                  - termination_grace_period_seconds = 0 -> null
+                  - timeout                          = 1 -> null
+                  - transport                        = "HTTP" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+
+          - http_scale_rule {
+              - concurrent_requests = "20" -> null
+              - name                = "http-concurrency" -> null
+            }
+        }
+    }
+
+  # module.compute.azurerm_container_app_environment.this will be destroyed
+  - resource "azurerm_container_app_environment" "this" {
+      - custom_domain_verification_id               = "2D97CF4B9576198AC4CEEB8E2FB3ADDC049F7562F682D17C24F5689138EBA41E" -> null
+      - default_domain                              = "thankfulwater-503741cb.francecentral.azurecontainerapps.io" -> null
+      - id                                          = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/managedEnvironments/cae-rutaticket-lab" -> null
+      - infrastructure_resource_group_name          = "rg-rutaticket-lab-aca-infra" -> null
+      - infrastructure_subnet_id                    = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps" -> null
+      - internal_load_balancer_enabled              = false -> null
+      - location                                    = "francecentral" -> null
+      - log_analytics_workspace_id                  = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.OperationalInsights/workspaces/log-rutaticket-lab" -> null
+      - logs_destination                            = "log-analytics" -> null
+      - mutual_tls_enabled                          = false -> null
+      - name                                        = "cae-rutaticket-lab" -> null
+      - public_network_access                       = "Enabled" -> null
+      - resource_group_name                         = "rg-rutaticket-lab" -> null
+      - static_ip_address                           = "20.74.101.217" -> null
+      - tags                                        = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+      - zone_redundancy_enabled                     = false -> null
+        # (4 unchanged attributes hidden)
+
+      - workload_profile {
+          - maximum_count         = 0 -> null
+          - minimum_count         = 0 -> null
+          - name                  = "Consumption" -> null
+          - workload_profile_type = "Consumption" -> null
+        }
+    }
+
+  # module.compute.azurerm_log_analytics_workspace.this will be destroyed
+  - resource "azurerm_log_analytics_workspace" "this" {
+      - allow_resource_only_permissions         = true -> null
+      - cmk_for_query_forced                    = false -> null
+      - daily_quota_gb                          = -1 -> null
+      - id                                      = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.OperationalInsights/workspaces/log-rutaticket-lab" -> null
+      - immediate_data_purge_on_30_days_enabled = false -> null
+      - internet_ingestion_enabled              = true -> null
+      - internet_query_enabled                  = true -> null
+      - local_authentication_disabled           = false -> null
+      - local_authentication_enabled            = true -> null
+      - location                                = "francecentral" -> null
+      - name                                    = "log-rutaticket-lab" -> null
+      - primary_shared_key                      = (sensitive value) -> null
+      - resource_group_name                     = "rg-rutaticket-lab" -> null
+      - retention_in_days                       = 30 -> null
+      - secondary_shared_key                    = (sensitive value) -> null
+      - sku                                     = "PerGB2018" -> null
+      - tags                                    = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+      - workspace_id                            = "2e7f99a5-acb0-46b4-9431-4d25aa1d425a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.database.azurerm_mssql_database.this["booking_db"] will be destroyed
+  - resource "azurerm_mssql_database" "this" {
+      - auto_pause_delay_in_minutes                                = 60 -> null
+      - collation                                                  = "SQL_Latin1_General_CP1_CI_AS" -> null
+      - create_mode                                                = "Default" -> null
+      - geo_backup_enabled                                         = true -> null
+      - id                                                         = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk/databases/booking_db" -> null
+      - ledger_enabled                                             = false -> null
+      - maintenance_configuration_name                             = "SQL_Default" -> null
+      - max_size_gb                                                = 2 -> null
+      - min_capacity                                               = 0.5 -> null
+      - name                                                       = "booking_db" -> null
+      - read_replica_count                                         = 0 -> null
+      - read_scale                                                 = false -> null
+      - server_id                                                  = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk" -> null
+      - sku_name                                                   = "GP_S_Gen5_1" -> null
+      - storage_account_type                                       = "Local" -> null
+      - tags                                                       = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+      - transparent_data_encryption_enabled                        = true -> null
+      - transparent_data_encryption_key_automatic_rotation_enabled = false -> null
+      - zone_redundant                                             = false -> null
+        # (5 unchanged attributes hidden)
+
+      - long_term_retention_policy {
+          - immutable_backups_enabled = false -> null
+          - monthly_retention         = "PT0S" -> null
+          - week_of_year              = 1 -> null
+          - weekly_retention          = "PT0S" -> null
+          - yearly_retention          = "PT0S" -> null
+        }
+
+      - short_term_retention_policy {
+          - backup_interval_in_hours = 12 -> null
+          - retention_days           = 7 -> null
+        }
+
+      - threat_detection_policy {
+          - disabled_alerts            = [] -> null
+          - email_account_admins       = "Disabled" -> null
+          - email_addresses            = [] -> null
+          - retention_days             = 0 -> null
+          - state                      = "Disabled" -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # module.database.azurerm_mssql_database.this["catalog_db"] will be destroyed
+  - resource "azurerm_mssql_database" "this" {
+      - auto_pause_delay_in_minutes                                = 60 -> null
+      - collation                                                  = "SQL_Latin1_General_CP1_CI_AS" -> null
+      - create_mode                                                = "Default" -> null
+      - geo_backup_enabled                                         = true -> null
+      - id                                                         = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk/databases/catalog_db" -> null
+      - ledger_enabled                                             = false -> null
+      - maintenance_configuration_name                             = "SQL_Default" -> null
+      - max_size_gb                                                = 2 -> null
+      - min_capacity                                               = 0.5 -> null
+      - name                                                       = "catalog_db" -> null
+      - read_replica_count                                         = 0 -> null
+      - read_scale                                                 = false -> null
+      - server_id                                                  = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk" -> null
+      - sku_name                                                   = "GP_S_Gen5_1" -> null
+      - storage_account_type                                       = "Local" -> null
+      - tags                                                       = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+      - transparent_data_encryption_enabled                        = true -> null
+      - transparent_data_encryption_key_automatic_rotation_enabled = false -> null
+      - zone_redundant                                             = false -> null
+        # (5 unchanged attributes hidden)
+
+      - long_term_retention_policy {
+          - immutable_backups_enabled = false -> null
+          - monthly_retention         = "PT0S" -> null
+          - week_of_year              = 1 -> null
+          - weekly_retention          = "PT0S" -> null
+          - yearly_retention          = "PT0S" -> null
+        }
+
+      - short_term_retention_policy {
+          - backup_interval_in_hours = 12 -> null
+          - retention_days           = 7 -> null
+        }
+
+      - threat_detection_policy {
+          - disabled_alerts            = [] -> null
+          - email_account_admins       = "Disabled" -> null
+          - email_addresses            = [] -> null
+          - retention_days             = 0 -> null
+          - state                      = "Disabled" -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # module.database.azurerm_mssql_server.this will be destroyed
+  - resource "azurerm_mssql_server" "this" {
+      - administrator_login                          = "rtadmin" -> null
+      - administrator_login_password                 = (sensitive value) -> null
+      - administrator_login_password_wo              = (write-only attribute) -> null
+      - administrator_login_password_wo_version      = 0 -> null
+      - connection_policy                            = "Default" -> null
+      - express_vulnerability_assessment_enabled     = false -> null
+      - fully_qualified_domain_name                  = "sql-rutaticket-lab-800kk.database.windows.net" -> null
+      - id                                           = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk" -> null
+      - location                                     = "francecentral" -> null
+      - minimum_tls_version                          = "1.2" -> null
+      - name                                         = "sql-rutaticket-lab-800kk" -> null
+      - outbound_network_restriction_enabled         = false -> null
+      - public_network_access_enabled                = false -> null
+      - resource_group_name                          = "rg-rutaticket-lab" -> null
+      - restorable_dropped_database_ids              = [] -> null
+      - tags                                         = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+      - version                                      = "12.0" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.database.azurerm_private_dns_zone.sql will be destroyed
+  - resource "azurerm_private_dns_zone" "sql" {
+      - id                                                    = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net" -> null
+      - max_number_of_record_sets                             = 25000 -> null
+      - max_number_of_virtual_network_links                   = 1000 -> null
+      - max_number_of_virtual_network_links_with_registration = 100 -> null
+      - name                                                  = "privatelink.database.windows.net" -> null
+      - number_of_record_sets                                 = 2 -> null
+      - resource_group_name                                   = "rg-rutaticket-lab" -> null
+      - tags                                                  = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+
+      - soa_record {
+          - email         = "azureprivatedns-host.microsoft.com" -> null
+          - expire_time   = 2419200 -> null
+          - fqdn          = "privatelink.database.windows.net." -> null
+          - host_name     = "azureprivatedns.net" -> null
+          - minimum_ttl   = 10 -> null
+          - refresh_time  = 3600 -> null
+          - retry_time    = 300 -> null
+          - serial_number = 1 -> null
+          - tags          = {} -> null
+          - ttl           = 3600 -> null
+        }
+    }
+
+  # module.database.azurerm_private_dns_zone_virtual_network_link.sql will be destroyed
+  - resource "azurerm_private_dns_zone_virtual_network_link" "sql" {
+      - id                    = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net/virtualNetworkLinks/link-rutaticket-lab-sql" -> null
+      - name                  = "link-rutaticket-lab-sql" -> null
+      - private_dns_zone_name = "privatelink.database.windows.net" -> null
+      - registration_enabled  = false -> null
+      - resolution_policy     = "Default" -> null
+      - resource_group_name   = "rg-rutaticket-lab" -> null
+      - tags                  = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+      - virtual_network_id    = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab" -> null
+    }
+
+  # module.database.azurerm_private_endpoint.sql will be destroyed
+  - resource "azurerm_private_endpoint" "sql" {
+      - custom_dns_configs            = [] -> null
+      - id                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateEndpoints/pe-rutaticket-lab-sql" -> null
+      - location                      = "francecentral" -> null
+      - name                          = "pe-rutaticket-lab-sql" -> null
+      - network_interface             = [
+          - {
+              - id   = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkInterfaces/pe-rutaticket-lab-sql.nic.faf2e1ac-111d-4a62-ade1-a9ce753712be"
+              - name = "pe-rutaticket-lab-sql.nic.faf2e1ac-111d-4a62-ade1-a9ce753712be"
+            },
+        ] -> null
+      - private_dns_zone_configs      = [
+          - {
+              - id                  = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateEndpoints/pe-rutaticket-lab-sql/privateDnsZoneGroups/sql-dns/privateDnsZoneConfigs/privatelink.database.windows.net"
+              - name                = "privatelink.database.windows.net"
+              - private_dns_zone_id = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net"
+              - record_sets         = [
+                  - {
+                      - fqdn         = "sql-rutaticket-lab-800kk.privatelink.database.windows.net"
+                      - ip_addresses = [
+                          - "10.20.2.4",
+                        ]
+                      - name         = "sql-rutaticket-lab-800kk"
+                      - ttl          = 10
+                      - type         = "A"
+                    },
+                ]
+            },
+        ] -> null
+      - resource_group_name           = "rg-rutaticket-lab" -> null
+      - subnet_id                     = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data" -> null
+      - tags                          = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+        # (2 unchanged attributes hidden)
+
+      - private_dns_zone_group {
+          - id                   = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateEndpoints/pe-rutaticket-lab-sql/privateDnsZoneGroups/sql-dns" -> null
+          - name                 = "sql-dns" -> null
+          - private_dns_zone_ids = [
+              - "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net",
+            ] -> null
+        }
+
+      - private_service_connection {
+          - is_manual_connection              = false -> null
+          - name                              = "psc-rutaticket-lab-sql" -> null
+          - private_connection_resource_id    = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk" -> null
+          - private_ip_address                = "10.20.2.4" -> null
+          - subresource_names                 = [
+              - "sqlServer",
+            ] -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # module.network.azurerm_network_security_group.this["apps"] will be destroyed
+  - resource "azurerm_network_security_group" "this" {
+      - id                  = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-apps" -> null
+      - location            = "francecentral" -> null
+      - name                = "nsg-rutaticket-lab-apps" -> null
+      - resource_group_name = "rg-rutaticket-lab" -> null
+      - security_rule       = [
+          - {
+              - access                                     = "Allow"
+              - destination_address_prefix                 = "10.20.0.0/23"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "30000-32767"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Allow-AzureLB-Probes"
+              - priority                                   = 120
+              - protocol                                   = "Tcp"
+              - source_address_prefix                      = "AzureLoadBalancer"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - access                                     = "Allow"
+              - destination_address_prefix                 = "10.20.0.0/23"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "443"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Allow-HTTPS-Internet"
+              - priority                                   = 100
+              - protocol                                   = "Tcp"
+              - source_address_prefix                      = "Internet"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - access                                     = "Allow"
+              - destination_address_prefix                 = "10.20.0.0/23"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "80"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Allow-HTTP-Redirect"
+              - priority                                   = 110
+              - protocol                                   = "Tcp"
+              - source_address_prefix                      = "Internet"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - access                                     = "Deny"
+              - destination_address_prefix                 = "*"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "*"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Deny-Internet-Inbound"
+              - priority                                   = 4000
+              - protocol                                   = "*"
+              - source_address_prefix                      = "Internet"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - tags                = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+    }
+
+  # module.network.azurerm_network_security_group.this["data"] will be destroyed
+  - resource "azurerm_network_security_group" "this" {
+      - id                  = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-data" -> null
+      - location            = "francecentral" -> null
+      - name                = "nsg-rutaticket-lab-data" -> null
+      - resource_group_name = "rg-rutaticket-lab" -> null
+      - security_rule       = [
+          - {
+              - access                                     = "Allow"
+              - destination_address_prefix                 = "10.20.2.0/27"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "1433"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Allow-SQL-From-Apps"
+              - priority                                   = 100
+              - protocol                                   = "Tcp"
+              - source_address_prefix                      = "10.20.0.0/23"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - access                                     = "Deny"
+              - destination_address_prefix                 = "*"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "*"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Deny-All-Inbound"
+              - priority                                   = 4000
+              - protocol                                   = "*"
+              - source_address_prefix                      = "*"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - access                                     = "Deny"
+              - destination_address_prefix                 = "Internet"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "*"
+              - destination_port_ranges                    = []
+              - direction                                  = "Outbound"
+              - name                                       = "Deny-Internet-Outbound"
+              - priority                                   = 4000
+              - protocol                                   = "*"
+              - source_address_prefix                      = "*"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - tags                = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+    }
+
+  # module.network.azurerm_route_table.this["apps"] will be destroyed
+  - resource "azurerm_route_table" "this" {
+      - bgp_route_propagation_enabled = false -> null
+      - id                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-apps" -> null
+      - location                      = "francecentral" -> null
+      - name                          = "rt-rutaticket-lab-apps" -> null
+      - resource_group_name           = "rg-rutaticket-lab" -> null
+      - route                         = [
+          - {
+              - address_prefix         = "0.0.0.0/0"
+              - name                   = "default-internet"
+              - next_hop_type          = "Internet"
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - subnets                       = [
+          - "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps",
+        ] -> null
+      - tags                          = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+    }
+
+  # module.network.azurerm_route_table.this["data"] will be destroyed
+  - resource "azurerm_route_table" "this" {
+      - bgp_route_propagation_enabled = false -> null
+      - id                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-data" -> null
+      - location                      = "francecentral" -> null
+      - name                          = "rt-rutaticket-lab-data" -> null
+      - resource_group_name           = "rg-rutaticket-lab" -> null
+      - route                         = [
+          - {
+              - address_prefix         = "0.0.0.0/0"
+              - name                   = "default-blackhole"
+              - next_hop_type          = "None"
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - subnets                       = [
+          - "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data",
+        ] -> null
+      - tags                          = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+    }
+
+  # module.network.azurerm_subnet.this["apps"] will be destroyed
+  - resource "azurerm_subnet" "this" {
+      - address_prefixes                              = [
+          - "10.20.0.0/23",
+        ] -> null
+      - default_outbound_access_enabled               = true -> null
+      - id                                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps" -> null
+      - name                                          = "snet-apps" -> null
+      - private_endpoint_network_policies             = "Disabled" -> null
+      - private_link_service_network_policies_enabled = true -> null
+      - resource_group_name                           = "rg-rutaticket-lab" -> null
+      - service_endpoint_policy_ids                   = [] -> null
+      - service_endpoints                             = [] -> null
+      - virtual_network_name                          = "vnet-rutaticket-lab" -> null
+        # (1 unchanged attribute hidden)
+
+      - delegation {
+          - name = "container-apps" -> null
+
+          - service_delegation {
+              - actions = [
+                  - "Microsoft.Network/virtualNetworks/subnets/join/action",
+                ] -> null
+              - name    = "Microsoft.App/environments" -> null
+            }
+        }
+    }
+
+  # module.network.azurerm_subnet.this["data"] will be destroyed
+  - resource "azurerm_subnet" "this" {
+      - address_prefixes                              = [
+          - "10.20.2.0/27",
+        ] -> null
+      - default_outbound_access_enabled               = false -> null
+      - id                                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data" -> null
+      - name                                          = "snet-data" -> null
+      - private_endpoint_network_policies             = "Enabled" -> null
+      - private_link_service_network_policies_enabled = true -> null
+      - resource_group_name                           = "rg-rutaticket-lab" -> null
+      - service_endpoint_policy_ids                   = [] -> null
+      - service_endpoints                             = [] -> null
+      - virtual_network_name                          = "vnet-rutaticket-lab" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.azurerm_subnet_network_security_group_association.this["apps"] will be destroyed
+  - resource "azurerm_subnet_network_security_group_association" "this" {
+      - id                        = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps" -> null
+      - network_security_group_id = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-apps" -> null
+      - subnet_id                 = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps" -> null
+    }
+
+  # module.network.azurerm_subnet_network_security_group_association.this["data"] will be destroyed
+  - resource "azurerm_subnet_network_security_group_association" "this" {
+      - id                        = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data" -> null
+      - network_security_group_id = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-data" -> null
+      - subnet_id                 = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data" -> null
+    }
+
+  # module.network.azurerm_subnet_route_table_association.this["apps"] will be destroyed
+  - resource "azurerm_subnet_route_table_association" "this" {
+      - id             = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps" -> null
+      - route_table_id = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-apps" -> null
+      - subnet_id      = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps" -> null
+    }
+
+  # module.network.azurerm_subnet_route_table_association.this["data"] will be destroyed
+  - resource "azurerm_subnet_route_table_association" "this" {
+      - id             = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data" -> null
+      - route_table_id = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-data" -> null
+      - subnet_id      = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data" -> null
+    }
+
+  # module.network.azurerm_virtual_network.this will be destroyed
+  - resource "azurerm_virtual_network" "this" {
+      - address_space                  = [
+          - "10.20.0.0/16",
+        ] -> null
+      - dns_servers                    = [] -> null
+      - flow_timeout_in_minutes        = 0 -> null
+      - guid                           = "6e3f9ec4-1894-4090-9e51-77c9ce9fd4d7" -> null
+      - id                             = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab" -> null
+      - location                       = "francecentral" -> null
+      - name                           = "vnet-rutaticket-lab" -> null
+      - private_endpoint_vnet_policies = "Disabled" -> null
+      - resource_group_name            = "rg-rutaticket-lab" -> null
+      - subnet                         = [
+          - {
+              - address_prefixes                              = [
+                  - "10.20.0.0/23",
+                ]
+              - default_outbound_access_enabled               = true
+              - delegation                                    = [
+                  - {
+                      - name               = "container-apps"
+                      - service_delegation = [
+                          - {
+                              - actions = [
+                                  - "Microsoft.Network/virtualNetworks/subnets/join/action",
+                                ]
+                              - name    = "Microsoft.App/environments"
+                            },
+                        ]
+                    },
+                ]
+              - id                                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps"
+              - name                                          = "snet-apps"
+              - private_endpoint_network_policies             = "Disabled"
+              - private_link_service_network_policies_enabled = true
+              - route_table_id                                = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-apps"
+              - security_group                                = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-apps"
+              - service_endpoint_policy_ids                   = []
+              - service_endpoints                             = []
+            },
+          - {
+              - address_prefixes                              = [
+                  - "10.20.2.0/27",
+                ]
+              - default_outbound_access_enabled               = false
+              - delegation                                    = []
+              - id                                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data"
+              - name                                          = "snet-data"
+              - private_endpoint_network_policies             = "Enabled"
+              - private_link_service_network_policies_enabled = true
+              - route_table_id                                = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-data"
+              - security_group                                = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-data"
+              - service_endpoint_policy_ids                   = []
+              - service_endpoints                             = []
+            },
+        ] -> null
+      - tags                           = {
+          - "environment" = "lab"
+          - "hito"        = "3"
+          - "managed_by"  = "terraform"
+          - "project"     = "rutaticket"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 23 to destroy.
+
+Changes to Outputs:
+  - booking_url         = "https://ca-rutaticket-lab-booking.thankfulwater-503741cb.francecentral.azurecontainerapps.io" -> null
+  - catalog_url         = "https://ca-rutaticket-lab-catalog.thankfulwater-503741cb.francecentral.azurecontainerapps.io" -> null
+  - nsg_names           = {
+      - apps = "nsg-rutaticket-lab-apps"
+      - data = "nsg-rutaticket-lab-data"
+    } -> null
+  - resource_group_name = "rg-rutaticket-lab" -> null
+  - sql_server_fqdn     = "sql-rutaticket-lab-800kk.database.windows.net" -> null
+  - subnet_ids          = {
+      - apps = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps"
+      - data = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data"
+    } -> null
+  - vnet_id             = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab" -> null
+module.database.azurerm_mssql_database.this["booking_db"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk/databases/booking_db]
+module.database.azurerm_mssql_database.this["catalog_db"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk/databases/catalog_db]
+module.compute.azurerm_container_app.booking: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-booking]
+module.database.azurerm_mssql_database.this["catalog_db"]: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...aticket-lab-800kk/databases/catalog_db, 00m10s elapsed]
+module.database.azurerm_mssql_database.this["booking_db"]: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...aticket-lab-800kk/databases/booking_db, 00m10s elapsed]
+module.compute.azurerm_container_app.booking: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...ontainerApps/ca-rutaticket-lab-booking, 00m10s elapsed]
+module.compute.azurerm_container_app.booking: Destruction complete after 11s
+module.compute.azurerm_container_app.catalog: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-catalog]
+module.database.azurerm_mssql_database.this["catalog_db"]: Destruction complete after 11s
+module.database.azurerm_mssql_database.this["booking_db"]: Destruction complete after 11s
+module.compute.azurerm_container_app.catalog: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...ontainerApps/ca-rutaticket-lab-catalog, 00m10s elapsed]
+module.compute.azurerm_container_app.catalog: Destruction complete after 10s
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net/virtualNetworkLinks/link-rutaticket-lab-sql]
+module.compute.azurerm_container_app_environment.this: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/managedEnvironments/cae-rutaticket-lab]
+module.database.azurerm_private_endpoint.sql: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateEndpoints/pe-rutaticket-lab-sql]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 00m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 00m10s elapsed]
+module.database.azurerm_private_endpoint.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...privateEndpoints/pe-rutaticket-lab-sql, 00m10s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 00m20s elapsed]
+module.database.azurerm_private_endpoint.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...privateEndpoints/pe-rutaticket-lab-sql, 00m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 00m20s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 00m30s elapsed]
+module.database.azurerm_private_endpoint.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...privateEndpoints/pe-rutaticket-lab-sql, 00m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 00m30s elapsed]
+module.database.azurerm_private_endpoint.sql: Destruction complete after 33s
+module.database.azurerm_mssql_server.this: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 00m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 00m40s elapsed]
+module.database.azurerm_mssql_server.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...t.Sql/servers/sql-rutaticket-lab-800kk, 00m10s elapsed]
+module.database.azurerm_mssql_server.this: Destruction complete after 11s
+random_string.suffix: Destroying... [id=800kk]
+random_string.suffix: Destruction complete after 0s
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 00m50s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 00m50s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 01m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 01m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 01m10s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 01m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 01m20s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 01m20s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 01m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 01m30s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 01m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 01m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 01m50s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 01m50s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 02m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 02m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 02m10s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 02m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 02m20s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...alNetworkLinks/link-rutaticket-lab-sql, 02m20s elapsed]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Destruction complete after 2m25s
+module.database.azurerm_private_dns_zone.sql: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 02m30s elapsed]
+module.database.azurerm_private_dns_zone.sql: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...Zones/privatelink.database.windows.net, 00m10s elapsed]
+module.database.azurerm_private_dns_zone.sql: Destruction complete after 11s
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 02m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 02m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 03m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 03m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 03m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 03m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 03m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 03m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 04m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 04m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 04m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 04m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 04m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 04m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 05m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 05m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 05m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 05m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 05m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 05m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 06m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 06m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 06m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 06m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 06m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 06m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 07m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 07m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 07m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 07m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 07m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 07m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 08m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 08m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 08m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 08m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 08m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 08m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 09m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 09m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 09m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 09m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 09m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 09m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 10m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 10m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 10m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 10m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 10m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 10m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 11m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 11m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 11m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 11m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 11m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 11m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 12m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 12m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 12m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 12m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 12m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 12m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 13m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 13m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 13m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 13m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 13m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 13m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 14m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 14m10s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 14m20s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 14m30s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 14m40s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 14m50s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 15m00s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 15m11s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 15m21s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 15m31s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 15m41s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 15m51s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 16m01s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 16m11s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 16m21s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 16m31s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 16m41s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 16m51s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 17m01s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 17m11s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 17m21s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 17m31s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 17m41s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 17m51s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 18m01s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 18m11s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 18m21s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 18m31s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 18m41s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 18m51s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 19m01s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 19m11s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 19m21s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 19m31s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 19m41s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 19m51s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 20m01s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 20m11s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 20m21s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 20m31s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 20m41s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 20m51s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 21m01s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 21m11s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 21m21s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 21m31s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 21m41s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 21m51s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 22m01s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 22m11s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 22m21s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 22m31s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 22m41s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 22m51s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 23m01s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 23m11s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 23m21s elapsed]
+module.compute.azurerm_container_app_environment.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...managedEnvironments/cae-rutaticket-lab, 23m31s elapsed]
+module.compute.azurerm_container_app_environment.this: Destruction complete after 23m38s
+module.network.azurerm_subnet_network_security_group_association.this["data"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.network.azurerm_subnet_route_table_association.this["apps"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.network.azurerm_subnet_route_table_association.this["data"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.network.azurerm_subnet_network_security_group_association.this["apps"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.compute.azurerm_log_analytics_workspace.this: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.OperationalInsights/workspaces/log-rutaticket-lab]
+module.network.azurerm_subnet_route_table_association.this["data"]: Destruction complete after 5s
+module.network.azurerm_subnet_route_table_association.this["apps"]: Destruction complete after 9s
+module.network.azurerm_route_table.this["data"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-data]
+module.network.azurerm_route_table.this["apps"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-apps]
+module.network.azurerm_subnet_network_security_group_association.this["data"]: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-.../vnet-rutaticket-lab/subnets/snet-data, 00m10s elapsed]
+module.compute.azurerm_log_analytics_workspace.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...Insights/workspaces/log-rutaticket-lab, 00m10s elapsed]
+module.network.azurerm_subnet_network_security_group_association.this["apps"]: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-.../vnet-rutaticket-lab/subnets/snet-apps, 00m10s elapsed]
+module.compute.azurerm_log_analytics_workspace.this: Destruction complete after 11s
+module.network.azurerm_subnet_network_security_group_association.this["apps"]: Destruction complete after 13s
+module.network.azurerm_subnet_network_security_group_association.this["data"]: Destruction complete after 17s
+module.network.azurerm_subnet.this["data"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.network.azurerm_subnet.this["apps"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.network.azurerm_network_security_group.this["data"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-data]
+module.network.azurerm_network_security_group.this["apps"]: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-apps]
+module.network.azurerm_route_table.this["apps"]: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...ork/routeTables/rt-rutaticket-lab-apps, 00m10s elapsed]
+module.network.azurerm_route_table.this["data"]: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...ork/routeTables/rt-rutaticket-lab-data, 00m10s elapsed]
+module.network.azurerm_route_table.this["apps"]: Destruction complete after 10s
+module.network.azurerm_route_table.this["data"]: Destruction complete after 10s
+module.network.azurerm_subnet.this["data"]: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-.../vnet-rutaticket-lab/subnets/snet-data, 00m10s elapsed]
+module.network.azurerm_subnet.this["apps"]: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-.../vnet-rutaticket-lab/subnets/snet-apps, 00m10s elapsed]
+module.network.azurerm_network_security_group.this["data"]: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...SecurityGroups/nsg-rutaticket-lab-data, 00m10s elapsed]
+module.network.azurerm_network_security_group.this["apps"]: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...SecurityGroups/nsg-rutaticket-lab-apps, 00m10s elapsed]
+module.network.azurerm_subnet.this["data"]: Destruction complete after 11s
+module.network.azurerm_network_security_group.this["apps"]: Destruction complete after 11s
+module.network.azurerm_network_security_group.this["data"]: Destruction complete after 11s
+module.network.azurerm_subnet.this["apps"]: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-.../vnet-rutaticket-lab/subnets/snet-apps, 00m20s elapsed]
+module.network.azurerm_subnet.this["apps"]: Destruction complete after 22s
+module.network.azurerm_virtual_network.this: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab]
+module.network.azurerm_virtual_network.this: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...rk/virtualNetworks/vnet-rutaticket-lab, 00m10s elapsed]
+module.network.azurerm_virtual_network.this: Destruction complete after 10s
+azurerm_resource_group.main: Destroying... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab]
+azurerm_resource_group.main: Still destroying... [id=/subscriptions/fce272fb-f41c-4f90-937c-...3e408/resourceGroups/rg-rutaticket-lab, 00m10s elapsed]
+azurerm_resource_group.main: Destruction complete after 11s
+Releasing state lock. This may take a few moments...
+
+Destroy complete! Resources: 23 destroyed.

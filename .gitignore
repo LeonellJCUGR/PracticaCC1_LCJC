@@ -39,6 +39,9 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
+# Planes guardados: pueden contener valores sensibles
+*.tfplan
+tfplan
 
 # ---------- Azure ----------
 .azure/

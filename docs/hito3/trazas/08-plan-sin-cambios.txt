@@ -1,0 +1,30 @@
+﻿Acquiring state lock. This may take a few moments...
+random_string.suffix: Refreshing state... [id=800kk]
+azurerm_resource_group.main: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab]
+module.network.azurerm_virtual_network.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab]
+module.network.azurerm_route_table.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-apps]
+module.network.azurerm_route_table.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-data]
+module.compute.azurerm_log_analytics_workspace.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.OperationalInsights/workspaces/log-rutaticket-lab]
+module.database.azurerm_mssql_server.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk]
+module.database.azurerm_private_dns_zone.sql: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net]
+module.network.azurerm_network_security_group.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-data]
+module.network.azurerm_network_security_group.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-apps]
+module.network.azurerm_subnet.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.network.azurerm_subnet.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net/virtualNetworkLinks/link-rutaticket-lab-sql]
+module.network.azurerm_subnet_route_table_association.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.network.azurerm_subnet_route_table_association.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.network.azurerm_subnet_network_security_group_association.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.network.azurerm_subnet_network_security_group_association.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.compute.azurerm_container_app_environment.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/managedEnvironments/cae-rutaticket-lab]
+module.database.azurerm_mssql_database.this["catalog_db"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk/databases/catalog_db]
+module.database.azurerm_private_endpoint.sql: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateEndpoints/pe-rutaticket-lab-sql]
+module.database.azurerm_mssql_database.this["booking_db"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk/databases/booking_db]
+module.compute.azurerm_container_app.catalog: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-catalog]
+module.compute.azurerm_container_app.booking: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-booking]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Releasing state lock. This may take a few moments...

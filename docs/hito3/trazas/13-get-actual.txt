@@ -1,0 +1,302 @@
+﻿Acquiring state lock. This may take a few moments...
+random_string.suffix: Refreshing state... [id=800kk]
+azurerm_resource_group.main: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab]
+module.network.azurerm_route_table.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-apps]
+module.network.azurerm_virtual_network.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab]
+module.network.azurerm_route_table.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-data]
+module.compute.azurerm_log_analytics_workspace.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.OperationalInsights/workspaces/log-rutaticket-lab]
+module.database.azurerm_mssql_server.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk]
+module.database.azurerm_private_dns_zone.sql: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net]
+module.network.azurerm_network_security_group.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-data]
+module.network.azurerm_network_security_group.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-apps]
+module.network.azurerm_subnet.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.network.azurerm_subnet.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.database.azurerm_private_dns_zone_virtual_network_link.sql: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net/virtualNetworkLinks/link-rutaticket-lab-sql]
+module.network.azurerm_subnet_route_table_association.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.network.azurerm_subnet_network_security_group_association.this["apps"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps]
+module.network.azurerm_subnet_network_security_group_association.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.network.azurerm_subnet_route_table_association.this["data"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data]
+module.compute.azurerm_container_app_environment.this: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/managedEnvironments/cae-rutaticket-lab]
+module.database.azurerm_private_endpoint.sql: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateEndpoints/pe-rutaticket-lab-sql]
+module.database.azurerm_mssql_database.this["booking_db"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk/databases/booking_db]
+module.database.azurerm_mssql_database.this["catalog_db"]: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Sql/servers/sql-rutaticket-lab-800kk/databases/catalog_db]
+module.compute.azurerm_container_app.catalog: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-catalog]
+module.compute.azurerm_container_app.booking: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-booking]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # module.compute.azurerm_container_app.booking has changed
+  ~ resource "azurerm_container_app" "booking" {
+        id                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-booking"
+        name                          = "ca-rutaticket-lab-booking"
+        tags                          = {
+            "environment" = "lab"
+            "hito"        = "3"
+            "managed_by"  = "terraform"
+            "project"     = "rutaticket"
+        }
+        # (10 unchanged attributes hidden)
+
+      ~ template {
+            # (6 unchanged attributes hidden)
+
+          ~ container {
+              + args              = []
+              + command           = []
+                name              = "booking-service"
+                # (4 unchanged attributes hidden)
+
+                # (8 unchanged blocks hidden)
+            }
+
+            # (1 unchanged block hidden)
+        }
+
+        # (2 unchanged blocks hidden)
+    }
+
+  # module.compute.azurerm_container_app.catalog has changed
+  ~ resource "azurerm_container_app" "catalog" {
+        id                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/containerApps/ca-rutaticket-lab-catalog"
+        name                          = "ca-rutaticket-lab-catalog"
+        tags                          = {
+            "environment" = "lab"
+            "hito"        = "3"
+            "managed_by"  = "terraform"
+            "project"     = "rutaticket"
+        }
+        # (10 unchanged attributes hidden)
+
+      ~ template {
+            # (6 unchanged attributes hidden)
+
+          ~ container {
+              + args              = []
+              + command           = []
+                name              = "catalog-service"
+                # (4 unchanged attributes hidden)
+
+                # (5 unchanged blocks hidden)
+            }
+
+            # (1 unchanged block hidden)
+        }
+
+        # (2 unchanged blocks hidden)
+    }
+
+  # module.compute.azurerm_container_app_environment.this has changed
+  ~ resource "azurerm_container_app_environment" "this" {
+        id                                          = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.App/managedEnvironments/cae-rutaticket-lab"
+        name                                        = "cae-rutaticket-lab"
+        tags                                        = {
+            "environment" = "lab"
+            "hito"        = "3"
+            "managed_by"  = "terraform"
+            "project"     = "rutaticket"
+        }
+        # (17 unchanged attributes hidden)
+
+      - workload_profile {
+          - name                  = "Consumption" -> null
+          - workload_profile_type = "Consumption" -> null
+        }
+      + workload_profile {
+          + maximum_count         = 0
+          + minimum_count         = 0
+          + name                  = "Consumption"
+          + workload_profile_type = "Consumption"
+        }
+    }
+
+  # module.database.azurerm_private_dns_zone.sql has changed
+  ~ resource "azurerm_private_dns_zone" "sql" {
+        id                                                    = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net"
+        name                                                  = "privatelink.database.windows.net"
+      ~ number_of_record_sets                                 = 1 -> 2
+        tags                                                  = {
+            "environment" = "lab"
+            "hito"        = "3"
+            "managed_by"  = "terraform"
+            "project"     = "rutaticket"
+        }
+        # (4 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+  # module.network.azurerm_network_security_group.this["data"] has changed
+  ~ resource "azurerm_network_security_group" "this" {
+        id                  = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-data"
+        name                = "nsg-rutaticket-lab-data"
+      ~ security_rule       = [
+          - {
+              - access                                     = "Allow"
+              - destination_address_prefix                 = "10.20.2.0/27"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "1433"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Allow-SQL-From-Apps"
+              - priority                                   = 100
+              - protocol                                   = "Tcp"
+              - source_address_prefix                      = "10.20.0.0/23"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + access                                     = "Allow"
+              + destination_address_prefix                 = "10.20.2.0/27"
+              + destination_address_prefixes               = []
+              + destination_application_security_group_ids = []
+              + destination_port_range                     = "*"
+              + destination_port_ranges                    = []
+              + direction                                  = "Inbound"
+              + name                                       = "Allow-SQL-From-Apps"
+              + priority                                   = 100
+              + protocol                                   = "Tcp"
+              + source_address_prefix                      = "*"
+              + source_address_prefixes                    = []
+              + source_application_security_group_ids      = []
+              + source_port_range                          = "*"
+              + source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+            # (2 unchanged elements hidden)
+        ]
+        tags                = {
+            "environment" = "lab"
+            "hito"        = "3"
+            "managed_by"  = "terraform"
+            "project"     = "rutaticket"
+        }
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.network.azurerm_route_table.this["apps"] has changed
+  ~ resource "azurerm_route_table" "this" {
+        id                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-apps"
+        name                          = "rt-rutaticket-lab-apps"
+      ~ subnets                       = [
+          + "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps",
+        ]
+        tags                          = {
+            "environment" = "lab"
+            "hito"        = "3"
+            "managed_by"  = "terraform"
+            "project"     = "rutaticket"
+        }
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.azurerm_route_table.this["data"] has changed
+  ~ resource "azurerm_route_table" "this" {
+        id                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-data"
+        name                          = "rt-rutaticket-lab-data"
+      ~ subnets                       = [
+          + "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data",
+        ]
+        tags                          = {
+            "environment" = "lab"
+            "hito"        = "3"
+            "managed_by"  = "terraform"
+            "project"     = "rutaticket"
+        }
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.azurerm_subnet.this["apps"] has changed
+  ~ resource "azurerm_subnet" "this" {
+        id                                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps"
+        name                                          = "snet-apps"
+      + service_endpoint_policy_ids                   = []
+      + service_endpoints                             = []
+        # (7 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+  # module.network.azurerm_subnet.this["data"] has changed
+  ~ resource "azurerm_subnet" "this" {
+        id                                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data"
+        name                                          = "snet-data"
+      + service_endpoint_policy_ids                   = []
+      + service_endpoints                             = []
+        # (7 unchanged attributes hidden)
+    }
+
+  # module.network.azurerm_virtual_network.this has changed
+  ~ resource "azurerm_virtual_network" "this" {
+        id                             = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab"
+        name                           = "vnet-rutaticket-lab"
+      ~ subnet                         = [
+          + {
+              + address_prefixes                              = [
+                  + "10.20.0.0/23",
+                ]
+              + default_outbound_access_enabled               = true
+              + delegation                                    = [
+                  + {
+                      + name               = "container-apps"
+                      + service_delegation = [
+                          + {
+                              + actions = [
+                                  + "Microsoft.Network/virtualNetworks/subnets/join/action",
+                                ]
+                              + name    = "Microsoft.App/environments"
+                            },
+                        ]
+                    },
+                ]
+              + id                                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-apps"
+              + name                                          = "snet-apps"
+              + private_endpoint_network_policies             = "Disabled"
+              + private_link_service_network_policies_enabled = true
+              + route_table_id                                = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-apps"
+              + security_group                                = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-apps"
+              + service_endpoint_policy_ids                   = []
+              + service_endpoints                             = []
+            },
+          + {
+              + address_prefixes                              = [
+                  + "10.20.2.0/27",
+                ]
+              + default_outbound_access_enabled               = false
+              + delegation                                    = []
+              + id                                            = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/virtualNetworks/vnet-rutaticket-lab/subnets/snet-data"
+              + name                                          = "snet-data"
+              + private_endpoint_network_policies             = "Enabled"
+              + private_link_service_network_policies_enabled = true
+              + route_table_id                                = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/routeTables/rt-rutaticket-lab-data"
+              + security_group                                = "/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-rutaticket-lab-data"
+              + service_endpoint_policy_ids                   = []
+              + service_endpoints                             = []
+            },
+        ]
+        tags                           = {
+            "environment" = "lab"
+            "hito"        = "3"
+            "managed_by"  = "terraform"
+            "project"     = "rutaticket"
+        }
+        # (9 unchanged attributes hidden)
+    }
+
+
+This is a refresh-only plan, so Terraform will not take any actions to undo
+these. If you were expecting these changes then you can apply this plan to
+record the updated values in the Terraform state without changing any remote
+objects.
+
+ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+Releasing state lock. This may take a few moments...

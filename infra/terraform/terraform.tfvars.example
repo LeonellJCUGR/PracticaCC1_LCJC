@@ -1,0 +1,18 @@
+# Copia a terraform.tfvars (ignorado por Git) y rellena tus valores.
+# Nunca subas terraform.tfvars al repositorio: contiene secretos.
+
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "spaincentral"
+
+# Mínimo 12 caracteres: letras, dígitos, "_" o "-".
+sql_admin_password = "Cambiar_Esta_Clave_2026"
+
+# Recomendado: etiqueta inmutable del commit publicado por el CI (sha-<commit>).
+images = {
+  catalog = "ghcr.io/leonelljcugr/rutaticket-catalog-service:latest"
+  booking = "ghcr.io/leonelljcugr/rutaticket-booking-service:latest"
+}
+
+# Solo si tus paquetes de GHCR son privados:
+# ghcr_username = "LeonellJCUGR"
+# ghcr_token    = "ghp_xxx"

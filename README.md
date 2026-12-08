@@ -13,6 +13,7 @@ Aplicación Nativa de la Nube (*Cloud-Native Application*) para una pequeña emp
 5. [Arquitectura de referencia](#5-arquitectura-de-referencia)
 6. [Especificación de la API REST](#6-especificación-de-la-api-rest)
 7. [Hito 2: contenedores, entorno local e integración continua](#7-hito-2-contenedores-entorno-local-e-integración-continua)
+8. [Hito 3: infraestructura como código (Terraform) y Reconciler Pattern](#8-hito-3-infraestructura-como-código-terraform-y-reconciler-pattern)
 
 ---
 
@@ -440,3 +441,138 @@ En el Hito 2, `feat` contiene los commits agrupados por servicio, enlazados con 
 Las capturas de las pruebas del Hito 2 (contenedores en ejecución, Swagger a través del API Gateway, reglas de negocio, tests, CI, imágenes publicadas en GHCR y release `v0.2.0`) están recogidas en este documento:
 
 - [Evidencias del Hito 2 (archivo PDF en Google Drive)](https://drive.google.com/file/d/1RlEHt-9yENhLUPrRDFIwGP44rWWtwOtw/view?usp=sharing)
+
+## 8. Hito 3: infraestructura como código (Terraform) y Reconciler Pattern
+
+En este hito la infraestructura de RutaTicket se declara con **Terraform** y se despliega en **Microsoft Azure** (suscripción *Azure for Students*). El estado se guarda en un *backend* remoto con bloqueo, y un experimento de **deriva** (*drift*) demuestra el **Reconciler Pattern**: Terraform detecta un cambio manual hecho en el portal y devuelve la infraestructura al estado declarado en el código.
+
+### 8.1 Estructura del código
+
+```
+infra/
+├── bootstrap/                    # Se ejecuta una vez (estado local): crea el almacén del estado remoto
+│   ├── providers.tf  variables.tf  main.tf  outputs.tf
+│   └── terraform.tfvars.example
+├── terraform/                    # Infraestructura de la aplicación (estado remoto)
+│   ├── providers.tf              # versiones fijadas + backend "azurerm"
+│   ├── backend.hcl               # ubicación del estado (sin secretos)
+│   ├── variables.tf              # estado ESPERADO tipado (entrada de GetExpected)
+│   ├── main.tf                   # grupo de recursos + llamada a los 3 módulos
+│   ├── outputs.tf                # URLs, subredes, NSG, FQDN de SQL
+│   ├── terraform.tfvars.example  # plantilla; terraform.tfvars está en .gitignore
+│   └── modules/
+│       ├── network/              # VNet, subredes, tablas de rutas, NSG
+│       ├── database/             # Azure SQL serverless + private endpoint + DNS privado
+│       └── compute/              # Log Analytics + Container Apps Environment + 2 Container Apps
+└── scripts/reconciler.sh         # controlador: GetExpected / GetActual / Reconcile / Destroy
+```
+
+### 8.2 Arquitectura desplegada
+
+```
+                      Internet (HTTPS 443)
+                              │
+┌─ vnet-rutaticket-lab 10.20.0.0/16 ───────────────────────────────────────────┐
+│  snet-apps 10.20.0.0/23  (pública, delegada a Container Apps)                │
+│    nsg: 443/80 desde Internet, sondas del balanceador, resto de Internet DENY │
+│    rt : 0.0.0.0/0 -> Internet                                                │
+│    cae-rutaticket-lab ── ca-…-catalog ◄── ca-…-booking (HTTPS)               │
+│                │ TCP 1433                                                    │
+│  snet-data 10.20.2.0/27  (privada)                                           │
+│    nsg: solo 1433 desde snet-apps; resto DENY; sin salida a Internet         │
+│    rt : 0.0.0.0/0 -> None (tráfico descartado)                               │
+│    pe-rutaticket-lab-sql ──► sql-rutaticket-lab-xxxxx (acceso público OFF)   │
+│                               ├── catalog_db (serverless)                    │
+│                               └── booking_db (serverless)                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Capa | Recursos | Decisiones |
+|---|---|---|
+| **Red** | VNet, `snet-apps` (pública), `snet-data` (privada), 2 tablas de rutas, 2 NSG | **Mínimo privilegio**: solo 443/80 entran desde Internet y solo a la subred de las apps; SQL solo acepta 1433 desde `snet-apps`; la subred de datos no tiene salida a Internet. Las reglas se declaran dentro del NSG, así Terraform controla el conjunto completo y detecta cualquier regla añadida o modificada a mano. |
+| **Cómputo** | Container Apps Environment (perfil *Consumption*) en `snet-apps` + `catalog-service` y `booking-service` | PaaS ligero para contenedores; imágenes de GHCR publicadas por el CI del Hito 2; HTTPS obligatorio; escala de 0 a 2 réplicas por peticiones concurrentes; sondas `startup`, `liveness` (`/health`) y `readiness` (`/health/ready`). |
+| **Persistencia** | Servidor Azure SQL + `catalog_db` y `booking_db` (*serverless* `GP_S_Gen5_1`, pausa a los 60 min) | Acceso público desactivado: solo por **private endpoint** en `snet-data` con zona DNS privada. *Database-per-service* en un único servidor lógico. |
+| **Estado** | Storage Account + contenedor `tfstate` (grupo `rg-rutaticket-tfstate`) | Bloqueo nativo por *lease* del blob, versionado de blobs, TLS 1.2, sin acceso público y autenticación con Entra ID (`use_azuread_auth`), sin claves en el código. |
+
+> El API Gateway NGINX del Hito 2 no se despliega en este hito: su configuración usa el DNS interno de Docker. En Azure, el *ingress* gestionado de Container Apps termina TLS y publica cada servicio; la adaptación del gateway queda para el Hito 4.
+
+### 8.3 Gestión del estado y de los secretos
+
+- **Backend remoto**: `backend "azurerm" {}` con configuración parcial en `backend.hcl`. El almacén se crea antes con `infra/bootstrap` porque el estado no puede guardarse en un almacén que aún no existe.
+- **Bloqueo**: cada `plan`/`apply` toma un *lease* sobre el blob `rutaticket/hito3.tfstate`; una segunda ejecución simultánea falla con `Error acquiring the state lock`.
+- **Secretos**: `sql_admin_password` y `ghcr_token` son variables `sensitive` (Terraform las oculta en la salida). Sus valores solo están en `terraform.tfvars`, excluido por `.gitignore` (`*.tfvars`, `!*.tfvars.example`), junto con `*.tfstate`, `.terraform/` y los planes guardados (`*.tfplan`). En Azure, la cadena de conexión llega a cada app como **secreto de Container Apps**.
+- **Limitación conocida**: las apps usan el login administrador de SQL. Crear usuarios contenidos de mínimo privilegio requiere ejecutar T-SQL dentro de la VNet; se hará en el Hito 4.
+
+### 8.4 Reconciler Pattern en Terraform
+
+| Método del patrón | En Terraform | Dónde se ve en este hito |
+|---|---|---|
+| `GetExpected()` | Lee la configuración `.tf` (y, al planificar, los valores de `terraform.tfvars`) | `terraform validate` · `reconciler.sh expected` |
+| `GetActual()` | Fase de *refresh*: consulta las APIs de Azure | `terraform plan -refresh-only` · `reconciler.sh actual` |
+| `Reconcile()` | `terraform plan` (diff sobre el grafo) + `terraform apply` | Fases de observación y reconciliación · `reconciler.sh reconcile` |
+| `Destroy()` | `terraform destroy` (grafo en orden inverso) | Verificación de apagado · `reconciler.sh destroy` |
+
+| Regla | Cómo se cumple |
+|---|---|
+| **1. Una estructura de datos para entradas y salidas** | La entrada es un conjunto de variables tipadas (`object`, `map(object)`) que Terraform valida antes de actuar; la salida es el fichero de estado (JSON) y los `outputs`. |
+| **2. Estructura de datos inmutable** | Cada `apply` escribe una versión nueva del estado (`serial` + 1) y el versionado del blob conserva las anteriores; un plan guardado (`-out=tfplan`) no se puede aplicar si el estado ha cambiado (`Saved plan is stale`). |
+| **3. Mapa de recursos simple** | Tres módulos y recursos generados con `for_each` sobre el mapa de subredes; Terraform los ordena en un grafo (`terraform graph`) y los destruye en orden inverso. |
+| **4. Estado real = estado esperado** | Tras cada `apply`, `terraform plan -detailed-exitcode` devuelve `0` (*No changes*); `reconciler.sh` lanza un error si no es así. |
+
+### 8.5 Experimento: detección y corrección de la deriva
+
+Las salidas completas de los comandos se guardan en [`docs/hito3/trazas/`](docs/hito3/trazas/).
+
+**1. Estado deseado** — `terraform apply` crea la infraestructura declarada.
+
+![Plan inicial](docs/hito3/img/C11-plan-inicial.png)
+![Apply inicial](docs/hito3/img/C12-apply-inicial.png)
+![Recursos en el portal](docs/hito3/img/C13-portal-recursos.png)
+![Reglas iniciales del NSG de datos](docs/hito3/img/C14-nsg-reglas-iniciales.png)
+
+**2. Inducción de la deriva** — En el portal de Azure se modifica la regla `Allow-SQL-From-Apps` del NSG `nsg-rutaticket-lab-data`: el origen pasa de `10.20.0.0/23` a `Any` y el puerto de `1433` a `*`. Este cambio abriría la base de datos a cualquier origen.
+
+![Regla antes del cambio](docs/hito3/img/C22-drift-antes.png)
+![Regla después del cambio](docs/hito3/img/C23-drift-despues.png)
+
+**3. Fase de observación** — `terraform plan -refresh-only` (GetActual) muestra lo que ha cambiado fuera de Terraform, y `terraform plan` (diff) marca la discrepancia exacta y la acción `~ update in-place` para corregirla.
+
+![Refresh-only](docs/hito3/img/C24-get-actual.png)
+![Plan con la deriva](docs/hito3/img/C25-plan-drift.png)
+
+**4. Fase de reconciliación** — `terraform apply` restaura la regla y un nuevo `plan` confirma que no hay diferencias.
+
+![Apply de reconciliación](docs/hito3/img/C26-apply-reconcile.png)
+![Regla restaurada en el portal](docs/hito3/img/C27-portal-reconciliado.png)
+![Plan sin cambios](docs/hito3/img/C28-plan-verificacion.png)
+
+### 8.6 Verificación del apagado
+
+`terraform destroy` elimina los recursos en orden inverso (apps → entorno → SQL → red → grupo). Después, el grupo de recursos ya no existe y el estado remoto queda vacío. Solo se conserva el almacén del estado (`rg-rutaticket-tfstate`, coste de céntimos), que se elimina al final del curso con `terraform destroy` en `infra/bootstrap`.
+
+![Destroy](docs/hito3/img/C29-destroy.png)
+![Grupo de recursos eliminado](docs/hito3/img/C30-rg-eliminado.png)
+
+### 8.7 Cómo reproducirlo
+
+```bash
+az login && az account set --subscription "<SUBSCRIPTION_ID>"
+
+# 1) Almacén del estado (una sola vez)
+cd infra/bootstrap && cp terraform.tfvars.example terraform.tfvars   # rellenar
+terraform init && terraform apply
+terraform output -raw backend_hcl > ../terraform/backend.hcl
+
+# 2) Infraestructura
+cd ../terraform && cp terraform.tfvars.example terraform.tfvars      # rellenar
+terraform init -backend-config=backend.hcl
+terraform plan -out=tfplan && terraform apply tfplan
+
+# 3) Apagado al terminar el laboratorio
+terraform destroy
+```
+
+### 8.8 Evidencias
+
+Todas las capturas del hito están en [`docs/hito3/img/`](docs/hito3/img/) y las trazas de comandos en [`docs/hito3/trazas/`](docs/hito3/trazas/).
+Adicionalmente, se ha generado un documento en el cual se agrupan algunas evidencias del hito 3 con algunas observaciones que se encontraron pertinentes. (https://drive.google.com/file/d/1937LkuE3bzUNSVGZ8ILwJp_DjgSOjSP0/view?usp=sharing)
