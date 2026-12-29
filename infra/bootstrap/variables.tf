@@ -14,3 +14,11 @@ variable "project" {
   type        = string
   default     = "rutaticket"
 }
+
+# Formato con los ID de propietario y repositorio: GitHub lo aplica a los
+# repositorios creados después del 15/07/2026.
+variable "github_oidc_subject" {
+  description = "Subject del token OIDC de GitHub Actions: repositorio y rama autorizados."
+  type        = string
+  default     = "repo:LeonellJCUGR@339777455/PracticaCC1_LCJC@1427446398:ref:refs/heads/main"
+}
