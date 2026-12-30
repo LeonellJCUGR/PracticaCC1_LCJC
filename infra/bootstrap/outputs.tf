@@ -1,4 +1,4 @@
-# Copia este bloque en infra/terraform/backend.hcl
+# Este bloque se copia en infra/terraform/backend.hcl
 output "backend_hcl" {
   description = "Contenido para infra/terraform/backend.hcl."
   value       = <<-EOT
@@ -12,4 +12,13 @@ output "backend_hcl" {
 
 output "storage_account_name" {
   value = azurerm_storage_account.tfstate.name
+}
+
+# Valores para los GitHub Secrets: AZURE_CLIENT_ID y AZURE_TENANT_ID
+output "github_client_id" {
+  value = azurerm_user_assigned_identity.github.client_id
+}
+
+output "github_tenant_id" {
+  value = azurerm_user_assigned_identity.github.tenant_id
 }

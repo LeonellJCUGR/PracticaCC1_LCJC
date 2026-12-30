@@ -1,0 +1,122 @@
+name: CD
+
+# Se activa al terminar el CI en main, que ya ha probado y publicado las imágenes en GHCR.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write # pedir a GitHub el token OIDC con el que se entra en Azure
+
+# Un despliegue cada vez, sin interrumpir el que esté en curso.
+concurrency:
+  group: cd-main
+  cancel-in-progress: false
+
+env:
+  RESOURCE_GROUP: rg-rutaticket-lab
+
+jobs:
+  # ------------------------------------------------------------------
+  # 1. Auditoría: ¿coincide la infraestructura real con el código?
+  # ------------------------------------------------------------------
+  audit:
+    name: Auditoría de deriva (Reconciler Pattern)
+    # Solo tras un CI correcto de un push a main, nunca desde un pull request.
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    env:
+      ARM_USE_OIDC: "true"
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      # La identidad es de solo lectura: no puede registrar proveedores en la suscripción.
+      ARM_RESOURCE_PROVIDER_REGISTRATIONS: none
+      TF_VAR_subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_sql_admin_password: ${{ secrets.SQL_ADMIN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.2"
+          terraform_wrapper: false # el wrapper daría por bueno el código 2 (deriva)
+
+      - name: Inicializar con el estado remoto
+        run: terraform init -input=false -backend-config=backend.hcl
+
+      - name: Comparar estado real y esperado
+        run: |
+          # -lock=false: la identidad no puede escribir en el almacén del estado.
+          set +e
+          terraform plan -input=false -no-color -lock=false -detailed-exitcode
+          rc=$?
+          set -e
+          case "$rc" in
+            0) echo "Sin deriva: estado real = estado esperado. Se autoriza el despliegue." >> "$GITHUB_STEP_SUMMARY" ;;
+            2) echo "::error title=Deriva detectada::La infraestructura no coincide con el código. Despliegue detenido."
+               exit 1 ;;
+            *) echo "::error title=Error en el plan::No se ha podido auditar la infraestructura."
+               exit 1 ;;
+          esac
+
+  # ------------------------------------------------------------------
+  # 2. Despliegue: primero catalog y después booking, que depende de él
+  # ------------------------------------------------------------------
+  deploy:
+    name: Desplegar ${{ matrix.service }}-service
+    needs: audit
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        service: [catalog, booking]
+    env:
+      SERVICE: ${{ matrix.service }}
+      APP: ca-rutaticket-lab-${{ matrix.service }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Publicar la imagen del commit (crea una revisión inmutable)
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/rutaticket-${SERVICE}-service:sha-${HEAD_SHA::7}"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          az containerapp update --name "$APP" --resource-group "$RESOURCE_GROUP" \
+            --container-name "${SERVICE}-service" --image "$IMAGE" --no-wait --output none
+
+      - name: Esperar a que la revisión nueva esté lista
+        run: |
+          # La revisión anterior sigue atendiendo hasta que la nueva supera sus sondas.
+          for _ in $(seq 1 40); do
+            ready=$(az containerapp show --name "$APP" --resource-group "$RESOURCE_GROUP" \
+              --query properties.latestReadyRevisionName --output tsv) || true
+            image=$(az containerapp revision show --name "$APP" --resource-group "$RESOURCE_GROUP" \
+              --revision "$ready" --query "properties.template.containers[0].image" --output tsv) || true
+            if [ "$image" = "$IMAGE" ]; then
+              echo "Revisión activa: $ready ($IMAGE)" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error title=Despliegue fallido::La revisión nueva no está lista; la anterior sigue activa."
+          exit 1
+
+      - name: Comprobar que el servicio responde y llega a su base de datos
+        run: |
+          fqdn=$(az containerapp show --name "$APP" --resource-group "$RESOURCE_GROUP" \
+            --query properties.configuration.ingress.fqdn --output tsv)
+          curl --silent --show-error --fail --max-time 60 \
+            --retry 20 --retry-delay 10 --retry-all-errors "https://$fqdn/health/ready"
