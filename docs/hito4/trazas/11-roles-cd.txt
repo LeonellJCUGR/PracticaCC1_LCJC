@@ -1,0 +1,5 @@
+﻿Rol                         Ambito
+--------------------------  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Reader                      /subscriptions/<subscription-id>
+Storage Blob Data Reader    /subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-tfstate/providers/Microsoft.Storage/storageAccounts/sttfrutaticket8as9t/blobServices/default/containers/tfstate
+rutaticket-lab-cd-deployer  /subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-lab
