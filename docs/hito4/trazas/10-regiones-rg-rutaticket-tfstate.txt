@@ -1,0 +1,4 @@
+﻿Recurso               Region
+--------------------  -------------
+sttfrutaticket8as9t   polandcentral
+id-rutaticket-github  polandcentral

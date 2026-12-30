@@ -1,0 +1,4 @@
+﻿Revision                            Activa    Trafico    Imagen
+----------------------------------  --------  ---------  -----------------------------------------------------------
+ca-rutaticket-lab-booking--4tug2m6  False     0          ghcr.io/leonelljcugr/rutaticket-booking-service:sha-9fc3ad4
+ca-rutaticket-lab-booking--0000001  True      100        ghcr.io/leonelljcugr/rutaticket-booking-service:sha-1c5f615

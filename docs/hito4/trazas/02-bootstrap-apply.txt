@@ -1,0 +1,28 @@
+﻿azurerm_user_assigned_identity.github: Creating...
+azurerm_user_assigned_identity.github: Creation complete after 4s [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-tfstate/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-rutaticket-github]
+azurerm_role_assignment.github_state_read: Creating...
+azurerm_federated_identity_credential.github_main: Creating...
+azurerm_role_assignment.github_reader: Creating...
+azurerm_federated_identity_credential.github_main: Creation complete after 2s [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-tfstate/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-rutaticket-github/federatedIdentityCredentials/github-main]
+azurerm_role_assignment.github_reader: Still creating... [00m10s elapsed]
+azurerm_role_assignment.github_state_read: Still creating... [00m10s elapsed]
+azurerm_role_assignment.github_reader: Still creating... [00m20s elapsed]
+azurerm_role_assignment.github_state_read: Still creating... [00m20s elapsed]
+azurerm_role_assignment.github_reader: Creation complete after 26s [id=/subscriptions/<subscription-id>/providers/Microsoft.Authorization/roleAssignments/4e5f2d43-3d29-6e8f-65b3-03c259cdbf97]
+azurerm_role_assignment.github_state_read: Creation complete after 27s [id=/subscriptions/<subscription-id>/resourceGroups/rg-rutaticket-tfstate/providers/Microsoft.Storage/storageAccounts/sttfrutaticket8as9t/blobServices/default/containers/tfstate/providers/Microsoft.Authorization/roleAssignments/45d102bd-f7b4-bb19-798b-e03ffb9fe33a]
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+backend_hcl = <<EOT
+resource_group_name  = "rg-rutaticket-tfstate"
+storage_account_name = "sttfrutaticket8as9t"
+container_name       = "tfstate"
+key                  = "rutaticket/hito3.tfstate"
+use_azuread_auth     = true
+
+EOT
+github_client_id = "6b8a60de-b349-4747-8f18-9066a976fbf3"
+github_tenant_id = "87bccd0d-7b25-4e3d-89fb-c2ab93a68ec8"
+storage_account_name = "sttfrutaticket8as9t"

@@ -14,6 +14,7 @@ Aplicación Nativa de la Nube (*Cloud-Native Application*) para una pequeña emp
 6. [Especificación de la API REST](#6-especificación-de-la-api-rest)
 7. [Hito 2: contenedores, entorno local e integración continua](#7-hito-2-contenedores-entorno-local-e-integración-continua)
 8. [Hito 3: infraestructura como código (Terraform) y Reconciler Pattern](#8-hito-3-infraestructura-como-código-terraform-y-reconciler-pattern)
+9. [Hito 4: despliegue continuo, reconciliación automatizada y seguridad](#9-hito-4-despliegue-continuo-reconciliación-automatizada-y-seguridad)
 
 ---
 
@@ -61,7 +62,7 @@ Ciclo de vida de una reserva:
 
 ## 3. Justificación NIST SP 800-145
 
-**Modelo de servicio:** PaaS (Azure Container Apps y Azure SQL Database). **Modelo de despliegue:** nube pública (Microsoft Azure, región *Spain Central* / *West Europe*).
+**Modelo de servicio:** PaaS (Azure Container Apps y Azure SQL Database). **Modelo de despliegue:** nube pública (Microsoft Azure, región *France Central*).
 
 | Característica esencial | Cómo la aprovecha RutaTicket |
 |---|---|
@@ -110,7 +111,7 @@ La aplicación se divide en **2 microservicios independientes** con su propia ba
 | Clientes → microservicios | HTTPS (TLS terminado en el *ingress* de Container Apps), REST + JSON | Síncrono |
 | booking-service → catalog-service | HTTP REST + JSON por la red interna del Container Apps Environment | Síncrono |
 | Microservicios → Azure SQL Database | Protocolo TDS (SQL Server) sobre TCP 1433 con TLS, vía SQLAlchemy + `pyodbc` | Síncrono |
-| GitHub Actions → GHCR / Azure | HTTPS (token de GitHub / *service principal*) | Despliegue |
+| GitHub Actions → GHCR / Azure | HTTPS (token de GitHub / identidad administrada con OIDC) | Despliegue |
 
 **Flujo de compra (CU-04):**
 
@@ -494,14 +495,14 @@ infra/
 | **Persistencia** | Servidor Azure SQL + `catalog_db` y `booking_db` (*serverless* `GP_S_Gen5_1`, pausa a los 60 min) | Acceso público desactivado: solo por **private endpoint** en `snet-data` con zona DNS privada. *Database-per-service* en un único servidor lógico. |
 | **Estado** | Storage Account + contenedor `tfstate` (grupo `rg-rutaticket-tfstate`) | Bloqueo nativo por *lease* del blob, versionado de blobs, TLS 1.2, sin acceso público y autenticación con Entra ID (`use_azuread_auth`), sin claves en el código. |
 
-> El API Gateway NGINX del Hito 2 no se despliega en este hito: su configuración usa el DNS interno de Docker. En Azure, el *ingress* gestionado de Container Apps termina TLS y publica cada servicio; la adaptación del gateway queda para el Hito 4.
+> El API Gateway NGINX del Hito 2 no se despliega en este hito: su configuración usa el DNS interno de Docker. En Azure, el *ingress* gestionado de Container Apps termina TLS y publica cada servicio.
 
 ### 8.3 Gestión del estado y de los secretos
 
 - **Backend remoto**: `backend "azurerm" {}` con configuración parcial en `backend.hcl`. El almacén se crea antes con `infra/bootstrap` porque el estado no puede guardarse en un almacén que aún no existe.
 - **Bloqueo**: cada `plan`/`apply` toma un *lease* sobre el blob `rutaticket/hito3.tfstate`; una segunda ejecución simultánea falla con `Error acquiring the state lock`.
 - **Secretos**: `sql_admin_password` y `ghcr_token` son variables `sensitive` (Terraform las oculta en la salida). Sus valores solo están en `terraform.tfvars`, excluido por `.gitignore` (`*.tfvars`, `!*.tfvars.example`), junto con `*.tfstate`, `.terraform/` y los planes guardados (`*.tfplan`). En Azure, la cadena de conexión llega a cada app como **secreto de Container Apps**.
-- **Limitación conocida**: las apps usan el login administrador de SQL. Crear usuarios contenidos de mínimo privilegio requiere ejecutar T-SQL dentro de la VNet; se hará en el Hito 4.
+- **Limitación conocida**: las apps usan el login administrador de SQL. Crear usuarios contenidos de mínimo privilegio requiere ejecutar T-SQL dentro de la VNet y queda fuera del alcance del proyecto.
 
 ### 8.4 Reconciler Pattern en Terraform
 
@@ -576,3 +577,156 @@ terraform destroy
 
 Todas las capturas del hito están en [`docs/hito3/img/`](docs/hito3/img/) y las trazas de comandos en [`docs/hito3/trazas/`](docs/hito3/trazas/).
 Adicionalmente, se ha generado un documento en el cual se agrupan algunas evidencias del hito 3 con algunas observaciones que se encontraron pertinentes. (https://drive.google.com/file/d/1937LkuE3bzUNSVGZ8ILwJp_DjgSOjSP0/view?usp=sharing)
+
+## 9. Hito 4: despliegue continuo, reconciliación automatizada y seguridad
+
+En este hito cada cambio fusionado en `main` llega a Azure sin intervención manual. El workflow de **CD** se activa cuando el CI termina con éxito, **audita la infraestructura** con `terraform plan -detailed-exitcode` y, solo si no hay deriva, despliega las imágenes de GHCR en Azure Container Apps.
+
+### 9.1 Flujo del pipeline
+
+```
+push a main ──► CI (Hito 2) ──► imágenes sha-<commit> en GHCR
+                    │ éxito
+                    ▼
+               CD (cd.yml)
+                    │
+        1. audit: terraform plan -detailed-exitcode
+                    │
+        ┌───────────┴────────────┐
+   0: sin deriva           2: deriva (o 1: error)
+        │                        │
+        ▼                        ▼
+2. deploy: catalog ► booking   despliegue detenido; se reconcilia con terraform apply
+```
+
+| Entregable | Dónde está |
+|---|---|
+| Workflow de CD | [`.github/workflows/cd.yml`](.github/workflows/cd.yml) |
+| Auditoría del *Reconciler* | *Job* `audit` de `cd.yml` |
+| Identidad de GitHub Actions y permisos de lectura | [`infra/bootstrap/github.tf`](infra/bootstrap/github.tf) |
+| Rol de despliegue de mínimo privilegio | [`infra/terraform/cd_role.tf`](infra/terraform/cd_role.tf) |
+| Región de la UE obligatoria (RGPD) | Validación de `location` en [`infra/terraform/variables.tf`](infra/terraform/variables.tf) |
+
+### 9.2 Despliegue continuo
+
+- **Activación**: evento `workflow_run` del workflow `CI`, filtrado a `main`, con resultado `success` y originado por un `push`. Un *pull request* nunca despliega.
+- **Artefacto**: se despliega la etiqueta inmutable `sha-<commit>` del mismo commit que ha superado el CI, nunca `latest`.
+- **Orden**: primero `catalog-service` y después `booking-service`, que depende de él. Si falla el primero, el segundo no se despliega.
+- **Reemplazo inmutable sin caída**: cada despliegue crea una **revisión** nueva de la Container App; la anterior no se modifica. En modo de revisión única (`revision_mode = "Single"`), Azure mantiene el tráfico en la revisión anterior hasta que la nueva supera sus sondas `startup` y `readiness`. Si no las supera, la anterior sigue atendiendo y el pipeline falla.
+- **Comprobación final**: el pipeline espera a que la revisión lista ejecute la imagen nueva y consulta la sonda de disponibilidad del servicio.
+
+**Reparto de responsabilidades**: Terraform es dueño de la infraestructura y el CD lo es de la versión de la imagen. Por eso las dos Container Apps declaran `ignore_changes` sobre la imagen; sin ello, cada despliegue se detectaría como deriva en la auditoría siguiente.
+
+![CD completado](docs/hito4/img/C08-cd-verde.png)
+![Revisiones de las Container Apps](docs/hito4/img/C10-revisiones.png)
+![Aplicación desplegada](docs/hito4/img/C11-app-responde.png)
+
+### 9.3 Auditoría del Reconciler Pattern
+
+El *job* `audit` se ejecuta antes de cualquier despliegue y relaciona el resultado de Terraform con el patrón del Tema 4:
+
+| Código de `terraform plan` | Significado | Acción del pipeline |
+|---|---|---|
+| `0` | Estado real = estado esperado (Regla 4) | Autoriza el despliegue |
+| `2` | Hay diferencias entre `GetActual()` y `GetExpected()` | Detiene el despliegue y muestra el diff |
+| `1` | La auditoría ha fallado | Detiene el despliegue |
+
+Se ha elegido **detener** el despliegue y no reconciliar automáticamente. Así la identidad del pipeline no necesita permisos para modificar la infraestructura y una persona revisa el cambio antes de corregirlo.
+
+#### Experimento
+
+**1. Situación normal**: el plan no encuentra diferencias y el despliegue continúa.
+
+![Auditoría sin deriva](docs/hito4/img/C09-auditoria-ok.png)
+
+**2. Deriva inducida**: en el portal se modifica la regla `Allow-SQL-From-Apps` del NSG `nsg-rutaticket-lab-data` (origen `Any`, puerto `*`).
+
+![Cambio manual en el portal](docs/hito4/img/C12-drift-portal.png)
+
+**3. Detección**: al ejecutar de nuevo el CD, `audit` termina con código 2 y los *jobs* de despliegue no se ejecutan.
+
+![CD detenido por la deriva](docs/hito4/img/C13-cd-detenido.png)
+![Diferencia detectada](docs/hito4/img/C14-auditoria-deriva.png)
+
+**4. Reconciliación**: `terraform apply` devuelve la regla a su estado declarado y el CD vuelve a completarse.
+
+![Reconciliación](docs/hito4/img/C15-reconciliacion.png)
+![CD recuperado](docs/hito4/img/C16-cd-recuperado.png)
+
+### 9.4 Seguridad y secretos
+
+**Autenticación sin claves**. GitHub Actions entra en Azure con una **identidad administrada** y **OIDC**: GitHub emite un token temporal y Azure solo lo acepta si procede de la rama `main` de este repositorio. No existe ninguna clave de acceso de larga duración. El proyecto no usa máquinas virtuales, así que tampoco hay pares de llaves SSH.
+
+![Credencial federada](docs/hito4/img/C01-identidad-federada.png)
+
+**GitHub Secrets** del repositorio:
+
+| Secreto | Contenido |
+|---|---|
+| `AZURE_CLIENT_ID` | Identificador de la identidad administrada |
+| `AZURE_TENANT_ID` | Identificador del directorio de Microsoft Entra ID |
+| `AZURE_SUBSCRIPTION_ID` | Identificador de la suscripción |
+| `SQL_ADMIN_PASSWORD` | Contraseña del administrador de Azure SQL; el plan la necesita para comparar |
+
+![GitHub Secrets](docs/hito4/img/C07-github-secrets.png)
+
+**Mínimo privilegio** de la identidad `id-rutaticket-github`:
+
+| Rol | Ámbito | Para qué | Qué no permite |
+|---|---|---|---|
+| `Storage Blob Data Reader` | Contenedor `tfstate` | Leer el estado de Terraform | Modificar o borrar el estado |
+| `Reader` | Suscripción | Leer el estado real durante la auditoría | Cualquier escritura |
+| `rutaticket-lab-cd-deployer` (personalizado) | `rg-rutaticket-lab` | Actualizar las Container Apps y leer sus secretos, que el plan necesita | Crear o borrar infraestructura, tocar la red o SQL |
+
+`Reader` se asigna en la suscripción porque el proveedor `azurerm` busca el *workspace* de Log Analytics en toda ella al leer el entorno de Container Apps.
+
+![Roles de la identidad](docs/hito4/img/C18-roles-cd.png)
+
+**Modelo de Responsabilidad Compartida** (PaaS):
+
+| Responsable | Qué cubre en RutaTicket |
+|---|---|
+| Microsoft Azure | Seguridad física, hipervisor, sistema operativo, parches de Container Apps y de Azure SQL, cifrado en reposo |
+| Alumno | Identidades y roles, secretos, reglas de red (NSG), código e imágenes, configuración de TLS, elección de la región y datos de los clientes |
+
+### 9.5 Gobernanza y RGPD
+
+RutaTicket trata datos personales: el nombre y el correo electrónico de quien reserva, guardados en `booking_db`.
+
+| Recurso | Región | País |
+|---|---|---|
+| Aplicaciones, bases de datos, red y logs (`rg-rutaticket-lab`) | `francecentral` | Francia (UE) |
+| Estado de Terraform e identidad del CD (`rg-rutaticket-tfstate`) | `polandcentral` | Polonia (UE) |
+
+- **Región declarada y validada en código**: `location` vale `francecentral` y Terraform rechaza cualquier región de fuera de la UE. `switzerlandnorth` está permitida por la suscripción, pero se excluye porque Suiza no pertenece a la Unión Europea.
+- **Copias de seguridad en la misma región**: las bases de datos usan redundancia local (`storage_account_type = "Local"`).
+- **Datos no expuestos**: Azure SQL no tiene acceso público; solo se llega por el *private endpoint* de la red virtual.
+- **GitHub no recibe datos personales**: GHCR y GitHub Actions solo manejan código, imágenes y metadatos de infraestructura.
+- La zona DNS privada figura como `global` porque Azure no la asocia a una región; solo contiene nombres internos.
+
+![Región rechazada por Terraform](docs/hito4/img/C03-region-rechazada.png)
+![Recursos en regiones de la UE](docs/hito4/img/C17-region-ue.png)
+
+### 9.6 Alcance
+
+- **Base de datos por servicio**: en local, cada microservicio tiene su propio contenedor de SQL Server. En Azure, cada uno tiene su propia base de datos de Azure SQL (`catalog_db` y `booking_db`) en un servidor lógico común. El CD despliega los contenedores de los microservicios; las bases de datos son un servicio gestionado y las crea Terraform.
+- **API Gateway**: la imagen `api-gateway` se usa en el entorno local. En Azure, el *ingress* de Container Apps publica cada servicio con TLS.
+
+### 9.7 Cómo reproducirlo
+
+```bash
+# 1) Identidad del pipeline (añade 4 recursos al bootstrap)
+cd infra/bootstrap && terraform init && terraform apply
+terraform output
+
+# 2) Infraestructura con el rol del CD
+cd ../terraform && terraform init -backend-config=backend.hcl && terraform apply
+
+# 3) Crear los cuatro GitHub Secrets y fusionar un cambio en main: el CD se ejecuta solo
+```
+
+> Los cambios de infraestructura se aplican con `terraform apply` **antes** de fusionarlos en `main`. Si no, la auditoría los detecta como deriva y detiene el despliegue.
+
+### 9.8 Evidencias
+
+Todas las capturas están en [`docs/hito4/img/`](docs/hito4/img/) y las trazas de comandos en [`docs/hito4/trazas/`](docs/hito4/trazas/).
