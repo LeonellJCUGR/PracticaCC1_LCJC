@@ -128,6 +128,11 @@ resource "azurerm_container_app" "catalog" {
       concurrent_requests = "20"
     }
   }
+
+  # La versión de la imagen la gestiona el pipeline de CD; Terraform solo fija la inicial.
+  lifecycle {
+    ignore_changes = [template[0].container[0].image]
+  }
 }
 
 # ---------- booking-service ----------
@@ -229,5 +234,10 @@ resource "azurerm_container_app" "booking" {
       name                = "http-concurrency"
       concurrent_requests = "20"
     }
+  }
+
+  # La versión de la imagen la gestiona el pipeline de CD; Terraform solo fija la inicial.
+  lifecycle {
+    ignore_changes = [template[0].container[0].image]
   }
 }

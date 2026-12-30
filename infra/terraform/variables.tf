@@ -10,9 +10,16 @@ variable "subscription_id" {
 }
 
 variable "location" {
-  description = "Región permitida por la directiva 'Allowed resource deployment regions' de tu suscripción."
+  description = "Región de la UE permitida por la directiva 'Allowed resource deployment regions' de tu suscripción."
   type        = string
-  default     = "spaincentral"
+  default     = "francecentral"
+
+  # RGPD: Terraform rechaza cualquier región de fuera de la Unión Europea.
+  # Switzerland North está permitida por la suscripción, pero Suiza no pertenece a la UE.
+  validation {
+    condition     = contains(["francecentral", "germanywestcentral", "italynorth", "polandcentral", "spaincentral"], var.location)
+    error_message = "La región debe pertenecer a la Unión Europea (RGPD)."
+  }
 }
 
 variable "project" {
